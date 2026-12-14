@@ -1,0 +1,11 @@
+{
+  "id": "recycle-example",
+  "enabled": true,
+  "label": "回收区域示例",
+  "monitor": { "type": "primary" },
+  "bounds": { "unit": "iconGrid", "x": 0, "y": 0, "width": 2, "height": 2, "useWorkArea": true },
+  "input": "dropOnly",
+  "action": { "provider": "windows.recycle", "parameters": {} },
+  "appearance": { "background": "#16181D", "border": "#68707D", "activeBackground": "#29171B", "activeBorder": "#FF6070", "opacity": 190, "borderWidth": 2 },
+  "animationBindings": {}
+}

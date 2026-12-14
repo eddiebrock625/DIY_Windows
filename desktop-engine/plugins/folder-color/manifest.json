@@ -1,0 +1,60 @@
+{
+  "id": "diywindows.folder-color",
+  "name": "DIYWindows 文件夹颜色",
+  "version": "1.0.0",
+  "apiVersion": 1,
+  "capabilities": [
+    "filesystem.folder-customization",
+    "drop-events"
+  ],
+  "intents": [
+    "diywindows.folder-color.apply",
+    "diywindows.folder-color.restore"
+  ],
+  "animations": [],
+  "actions": [
+    {
+      "id": "diywindows.folder-color.apply",
+      "displayName": "设置文件夹颜色",
+      "executable": "FolderColor.exe",
+      "arguments": [
+        "apply",
+        "${parameter.color}",
+        "${input.path}"
+      ],
+      "runMode": "perPath",
+      "timeoutMs": 15000,
+      "maxPaths": 32,
+      "parameters": [
+        {
+          "name": "color",
+          "displayName": "颜色",
+          "required": true,
+          "default": "blue",
+          "options": [
+            "red",
+            "orange",
+            "yellow",
+            "green",
+            "blue",
+            "purple",
+            "gray"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diywindows.folder-color.restore",
+      "displayName": "恢复文件夹原始图标",
+      "executable": "FolderColor.exe",
+      "arguments": [
+        "restore",
+        "${input.path}"
+      ],
+      "runMode": "perPath",
+      "timeoutMs": 15000,
+      "maxPaths": 32,
+      "parameters": []
+    }
+  ]
+}

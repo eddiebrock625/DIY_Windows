@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "durationMs": 420,
+  "tracks": [
+    {
+      "property": "opacity",
+      "keyframes": [
+        { "at": 0.0, "value": 1.0 },
+        { "at": 0.7, "value": 0.35 },
+        { "at": 1.0, "value": 1.0 }
+      ]
+    }
+  ]
+}
+

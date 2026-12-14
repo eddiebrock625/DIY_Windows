@@ -1,0 +1,37 @@
+#include <windows.h>
+
+1 ICON "../icons/blue.ico"
+1 RT_MANIFEST "FolderColor.exe.manifest"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK VS_FFI_FILEFLAGSMASK
+#ifdef _DEBUG
+ FILEFLAGS VS_FF_DEBUG
+#else
+ FILEFLAGS 0x0L
+#endif
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "080404B0"
+        BEGIN
+            VALUE "CompanyName", "DIYWindows\0"
+            VALUE "FileDescription", "文件夹颜色原生命令宿主\0"
+            VALUE "FileVersion", "1.0.0\0"
+            VALUE "InternalName", "FolderColor.exe\0"
+            VALUE "LegalCopyright", "Copyright (C) 2026 DIYWindows\0"
+            VALUE "OriginalFilename", "FolderColor.exe\0"
+            VALUE "ProductName", "文件夹颜色\0"
+            VALUE "ProductVersion", "1.0.0\0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0804, 1200
+    END
+END

@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "durationMs": 220,
+  "tracks": [
+    {
+      "property": "scale",
+      "keyframes": [
+        { "at": 0.0, "value": 1.0 },
+        { "at": 1.0, "value": 1.08 }
+      ]
+    }
+  ]
+}
+

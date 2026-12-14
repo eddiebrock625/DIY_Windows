@@ -1,0 +1,46 @@
+# IDE & Editor
+.idea/
+.vscode/
+*.iml
+*.suo
+*.user
+
+# OS metadata
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Personal local backups & third-party runtime bundle
+backups/
+autohotkey/
+
+# Reverse-engineering binary databases & archives
+*.i64
+*.idb
+*.id0
+*.id1
+*.id2
+*.nam
+*.til
+
+# Build outputs & release packages
+target/
+**/target/
+dist/
+**/dist/
+颜色文件夹/bin/
+颜色文件夹/package/
+*.exe
+*.dll
+*.lib
+*.exp
+*.pdb
+*.obj
+*.msix
+*.zip
+*.7z
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 2,
+  "eventPort": 47461,
+  "showTestLabels": true,
+  "pluginDirectories": ["plugins"],
+  "trustedPluginIds": ["diywindows.folder-color"],
+  "logDirectory": null,
+  "reliability": {
+    "eventQueueCapacity": 512,
+    "maxEventBytes": 65536,
+    "actionQueueCapacity": 64,
+    "maxDropItems": 512,
+    "maxLogBytes": 10485760,
+    "retainedLogFiles": 5,
+    "maxEventClients": 8,
+    "dragOverIntervalMs": 50
+  },
+  "physics": {
+    "enabled": true,
+    "commandPort": 47462,
+    "tickHz": 60,
+    "maxSpeed": 2400.0
+  },
+  "regions": [
+    {
+      "id": "physics-zone",
+      "enabled": true,
+      "label": "物理接口演示区域",
+      "monitor": {"type": "primary"},
+      "bounds": {
+        "unit": "percent",
+        "x": 10.0,
+        "y": 10.0,
+        "width": 10.0,
+        "height": 10.0,
+        "useWorkArea": true
+      },
+      "input": "interactive",
+      "action": {"provider": "engine.emit", "parameters": {}},
+      "appearance": {
+        "background": "#16181D",
+        "border": "#6EB5FF",
+        "activeBackground": "#203044",
+        "activeBorder": "#FFFFFF",
+        "opacity": 190,
+        "borderWidth": 2
+      },
+      "animationBindings": {},
+      "physics": {
+        "enabled": true,
+        "gravityX": 0.0,
+        "gravityY": 0.0,
+        "damping": 0.995,
+        "restitution": 0.65
+      }
+    }
+  ]
+}

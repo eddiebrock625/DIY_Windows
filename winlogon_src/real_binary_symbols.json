@@ -1,0 +1,32 @@
+{
+  "binary": "C:\\Windows\\System32\\winlogon.exe",
+  "entry_point": "0x387f0",
+  "image_base": "0x140000000",
+  "microsoft_internal_source_files_count": 22,
+  "microsoft_internal_source_files": [
+    "//schemas.microsoft.c",
+    "clientcore\\ds\\security\\umstartup\\winlogon\\core\\globalstore.c",
+    "clientcore\\ds\\security\\umstartup\\winlogon\\core\\logon.c",
+    "clientcore\\ds\\security\\umstartup\\winlogon\\core\\tracecollector.c",
+    "clientcore\\ds\\security\\umstartup\\winlogon\\core\\userobj.c",
+    "jonecoreuap\\base\\embedded\\sys\\lockdown\\inc\\persistentlocationhelper.h",
+    "onecore\\ds\\security\\umstartup\\candidateaccountmanagerpolicy\\candidateaccountmanagerpolicy.cpp",
+    "onecore\\enduser\\windowsupdate\\muse\\orchestrator\\api\\usocommithelperlib\\usocommithelper.cpp",
+    "onecore\\internal\\sdk\\inc\\wil/Staging.h",
+    "onecore\\internal\\sdk\\inc\\wil\\opensource/wil/resource.h",
+    "onecore\\internal\\sdk\\inc\\wil\\opensource/wil/result.h",
+    "onecore\\internal\\sdk\\inc\\wil\\opensource/wil/win32_helpers.h",
+    "onecoreuap\\base\\embedded\\sys\\lockdown\\config\\lib\\aamanagerhelper.cpp",
+    "onecoreuap\\base\\embedded\\sys\\lockdown\\config\\lib\\assignedaccessconfig.cpp",
+    "onecoreuap\\base\\embedded\\sys\\lockdown\\inc\\assignedaccessconfigurationhelper.h",
+    "onecoreuap\\internal\\shell\\inc\\LogonTelemetryHelpers.h",
+    "onecoreuap\\internal\\shell\\inc\\LogonTelemetryWinLogonHelpers.h",
+    "onecoreuap\\internal\\shell\\inc\\OOBECompleteTime.h",
+    "onecoreuap\\internal\\shell\\inc\\OOBEHealthTracker.h",
+    "onecoreuap\\internal\\shell\\inc\\OobeRedirectionKeyHelper.h",
+    "onecoreuap\\internal\\shell\\inc\\StopOobeLogging.h",
+    "onecoreuap\\internal\\shell\\inc\\SystemManagedAccountUtil.h"
+  ],
+  "etw_trace_events_count": 0,
+  "etw_trace_events": []
+}

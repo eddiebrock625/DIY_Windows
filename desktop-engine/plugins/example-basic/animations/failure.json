@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "durationMs": 320,
+  "tracks": [
+    {
+      "property": "offsetX",
+      "keyframes": [
+        { "at": 0.0, "value": 0 },
+        { "at": 0.25, "value": -8 },
+        { "at": 0.5, "value": 8 },
+        { "at": 1.0, "value": 0 }
+      ]
+    }
+  ]
+}
+

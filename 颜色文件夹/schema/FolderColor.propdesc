@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<schema
+  xmlns="http://schemas.microsoft.com/windows/2006/propertydescription"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  schemaVersion="1.0">
+  <propertyDescriptionList publisher="DIYWindows" product="FolderColor">
+    <propertyDescription
+      name="DIYWindows.FolderColor.Color"
+      formatID="{D67BD909-8602-4948-9B6D-D5F8FF395DEE}"
+      propID="2">
+      <searchInfo
+        inInvertedIndex="false"
+        isColumn="true"
+        isColumnSparse="true"
+        columnIndexType="OnDemand" />
+      <labelInfo
+        label="颜色"
+        sortDescription="General"
+        invitationText="文件夹颜色" />
+      <typeInfo
+        type="String"
+        groupingRange="Enumerated"
+        isInnate="true"
+        canGroupBy="true"
+        isViewable="true"
+        conditionType="String"
+        defaultOperation="Equal" />
+      <aliasInfo
+        sortByAlias="prop:DIYWindows.FolderColor.SortRank"
+        additionalSortByAliases="prop:System.ItemNameDisplay" />
+      <displayInfo
+        displayType="Enumerated"
+        defaultColumnWidth="10"
+        defaultSortDirection="Descending">
+        <enumeratedList useValueForDefault="true">
+          <enum value="~DIY-FolderColor-07-Red" text="红色" />
+          <enum value="~DIY-FolderColor-06-Orange" text="橙色" />
+          <enum value="~DIY-FolderColor-05-Yellow" text="黄色" />
+          <enum value="~DIY-FolderColor-04-Green" text="绿色" />
+          <enum value="~DIY-FolderColor-03-Blue" text="蓝色" />
+          <enum value="~DIY-FolderColor-02-Purple" text="紫色" />
+          <enum value="~DIY-FolderColor-01-Gray" text="灰色" />
+        </enumeratedList>
+      </displayInfo>
+    </propertyDescription>
+    <propertyDescription
+      name="DIYWindows.FolderColor.SortRank"
+      formatID="{D67BD909-8602-4948-9B6D-D5F8FF395DEE}"
+      propID="3">
+      <searchInfo
+        inInvertedIndex="false"
+        isColumn="false"
+        isColumnSparse="true"
+        columnIndexType="OnDemand" />
+      <labelInfo label="颜色顺序" />
+      <typeInfo
+        type="UInt32"
+        groupingRange="Discrete"
+        isInnate="true"
+        canGroupBy="false"
+        isViewable="false"
+        conditionType="Number"
+        defaultOperation="Equal" />
+      <displayInfo
+        displayType="Number"
+        defaultColumnWidth="6"
+        defaultSortDirection="Descending">
+        <numberFormat formatAs="General" />
+      </displayInfo>
+    </propertyDescription>
+  </propertyDescriptionList>
+</schema>

@@ -1,0 +1,11 @@
+{
+  "id": "web-example",
+  "enabled": true,
+  "label": "网页入口示例",
+  "monitor": { "type": "primary" },
+  "bounds": { "unit": "iconGrid", "x": 2, "y": 0, "width": 2, "height": 1, "useWorkArea": true },
+  "input": "clickOnly",
+  "action": { "provider": "windows.openUri", "parameters": { "uri": "https://example.com/" } },
+  "appearance": { "background": "#14221B", "border": "#58C88A", "activeBackground": "#183426", "activeBorder": "#83F0AE", "opacity": 190, "borderWidth": 2 },
+  "animationBindings": {}
+}

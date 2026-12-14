@@ -1,0 +1,648 @@
+{
+  "target": "C:\\Windows\\System32\\winlogon.exe",
+  "architecture": "x64 (AMD64)",
+  "image_base": "0x140000000",
+  "entry_point_rva": "0x387f0",
+  "pdb_file": "winlogon.pdb",
+  "sections": [
+    {
+      "name": ".text",
+      "virtual_address": "0x1000",
+      "virtual_size": 650022,
+      "raw_size": 650240
+    },
+    {
+      "name": ".rdata",
+      "virtual_address": "0xa0000",
+      "virtual_size": 170340,
+      "raw_size": 170496
+    },
+    {
+      "name": ".data",
+      "virtual_address": "0xca000",
+      "virtual_size": 27376,
+      "raw_size": 19456
+    },
+    {
+      "name": ".pdata",
+      "virtual_address": "0xd1000",
+      "virtual_size": 29352,
+      "raw_size": 29696
+    },
+    {
+      "name": ".didat",
+      "virtual_address": "0xd9000",
+      "virtual_size": 1536,
+      "raw_size": 1536
+    },
+    {
+      "name": ".rsrc",
+      "virtual_address": "0xda000",
+      "virtual_size": 68416,
+      "raw_size": 68608
+    },
+    {
+      "name": ".reloc",
+      "virtual_address": "0xeb000",
+      "virtual_size": 3852,
+      "raw_size": 4096
+    }
+  ],
+  "imported_dll_count": 61,
+  "imports": {
+    "msvcrt.dll": [
+      "_wcsnicmp",
+      "_CxxThrowException",
+      "_onexit",
+      "_local_unwind",
+      "memcmp",
+      "memcpy",
+      "memmove",
+      "_wtoi",
+      "_wcsicmp",
+      "__CxxFrameHandler3",
+      "?terminate@@YAXXZ",
+      "memset",
+      "rand",
+      "_vscwprintf",
+      "__dllonexit",
+      "_unlock",
+      "_lock",
+      "_commode",
+      "_fmode",
+      "_acmdln",
+      "_initterm",
+      "__setusermatherr",
+      "_ismbblead",
+      "_cexit",
+      "_exit",
+      "exit",
+      "__set_app_type",
+      "_vsnwprintf",
+      "__getmainargs",
+      "_amsg_exit",
+      "_XcptFilter",
+      "_callnewh",
+      "malloc",
+      "free",
+      "wcsstr",
+      "sprintf_s",
+      "wcscpy_s",
+      "wcspbrk",
+      "iswspace",
+      "wcschr",
+      "wcsrchr",
+      "wcstok",
+      "??1type_info@@UEAA@XZ",
+      "toupper",
+      "_get_errno",
+      "_set_errno",
+      "??0exception@@QEAA@AEBV0@@Z",
+      "??0exception@@QEAA@XZ",
+      "??1exception@@UEAA@XZ",
+      "_tolower",
+      "_ultow",
+      "__C_specific_handler",
+      "memmove_s",
+      "_purecall",
+      "memcpy_s",
+      "_vsnprintf_s",
+      "wcscmp"
+    ],
+    "api-ms-win-core-libraryloader-l1-2-0.dll": [
+      "GetModuleFileNameA",
+      "GetModuleHandleW",
+      "GetModuleFileNameW",
+      "LoadResource",
+      "FindResourceExW",
+      "GetProcAddress",
+      "GetModuleHandleExW",
+      "LockResource",
+      "LoadStringW",
+      "LoadLibraryExW",
+      "FreeLibrary"
+    ],
+    "api-ms-win-core-synch-l1-2-0.dll": [
+      "InitOnceComplete",
+      "InitOnceExecuteOnce",
+      "Sleep",
+      "WakeAllConditionVariable",
+      "InitOnceBeginInitialize",
+      "SleepConditionVariableSRW"
+    ],
+    "api-ms-win-core-synch-l1-1-0.dll": [
+      "OpenSemaphoreW",
+      "WaitForSingleObjectEx",
+      "CreateSemaphoreExW",
+      "AcquireSRWLockExclusive",
+      "CreateMutexW",
+      "SetEvent",
+      "ReleaseSRWLockShared",
+      "InitializeCriticalSection",
+      "ReleaseSRWLockExclusive",
+      "EnterCriticalSection",
+      "ReleaseMutex",
+      "CreateMutexExW",
+      "SleepEx",
+      "WaitForSingleObject",
+      "OpenEventW",
+      "InitializeCriticalSectionEx",
+      "AcquireSRWLockShared",
+      "LeaveCriticalSection",
+      "ReleaseSemaphore",
+      "ResetEvent",
+      "TryAcquireSRWLockExclusive",
+      "TryEnterCriticalSection",
+      "DeleteCriticalSection",
+      "CreateEventW"
+    ],
+    "api-ms-win-core-heap-l1-1-0.dll": [
+      "HeapSize",
+      "HeapAlloc",
+      "HeapFree",
+      "GetProcessHeap",
+      "HeapSetInformation"
+    ],
+    "api-ms-win-core-errorhandling-l1-1-0.dll": [
+      "SetErrorMode",
+      "RaiseException",
+      "UnhandledExceptionFilter",
+      "SetUnhandledExceptionFilter",
+      "GetLastError",
+      "SetLastError"
+    ],
+    "api-ms-win-core-threadpool-l1-2-0.dll": [
+      "WaitForThreadpoolTimerCallbacks",
+      "CloseThreadpoolCleanupGroupMembers",
+      "CloseThreadpoolTimer",
+      "SetThreadpoolThreadMaximum",
+      "SetThreadpoolTimer",
+      "CreateThreadpoolWork",
+      "CreateThreadpoolTimer",
+      "TrySubmitThreadpoolCallback",
+      "SubmitThreadpoolWork",
+      "SetThreadpoolThreadMinimum",
+      "CloseThreadpool",
+      "CreateThreadpoolCleanupGroup",
+      "CloseThreadpoolWork",
+      "CloseThreadpoolCleanupGroup",
+      "CreateThreadpool"
+    ],
+    "api-ms-win-core-processthreads-l1-1-0.dll": [
+      "GetCurrentThreadId",
+      "GetExitCodeProcess",
+      "CreateRemoteThread",
+      "GetCurrentProcessId",
+      "SetThreadToken",
+      "ResumeThread",
+      "GetProcessId",
+      "OpenProcessToken",
+      "DeleteProcThreadAttributeList",
+      "UpdateProcThreadAttribute",
+      "GetCurrentThread",
+      "InitializeProcThreadAttributeList",
+      "CreateProcessW",
+      "GetStartupInfoW",
+      "GetCurrentProcess",
+      "CreateThread",
+      "TerminateProcess",
+      "SetPriorityClass",
+      "SetThreadPriority",
+      "CreateProcessAsUserW"
+    ],
+    "api-ms-win-core-localization-l1-2-0.dll": [
+      "FormatMessageW",
+      "GetThreadUILanguage"
+    ],
+    "api-ms-win-core-debug-l1-1-0.dll": [
+      "DebugBreak",
+      "OutputDebugStringW",
+      "IsDebuggerPresent"
+    ],
+    "api-ms-win-core-handle-l1-1-0.dll": [
+      "CloseHandle",
+      "DuplicateHandle"
+    ],
+    "api-ms-win-core-registry-l1-1-0.dll": [
+      "RegDeleteTreeW",
+      "RegSetKeySecurity",
+      "RegOpenKeyExW",
+      "RegCreateKeyExW",
+      "RegQueryValueExW",
+      "RegSetValueExW",
+      "RegQueryInfoKeyW",
+      "RegEnumValueW",
+      "RegGetValueW",
+      "RegNotifyChangeKeyValue",
+      "RegEnumKeyExW",
+      "RegDeleteValueW",
+      "RegFlushKey",
+      "RegCloseKey",
+      "RegDeleteKeyExW",
+      "RegGetValueA"
+    ],
+    "api-ms-win-core-processthreads-l1-1-1.dll": [
+      "OpenProcess",
+      "GetProcessMitigationPolicy"
+    ],
+    "api-ms-win-eventing-controller-l1-1-0.dll": [
+      "StartTraceW",
+      "EnableTraceEx2",
+      "ControlTraceW"
+    ],
+    "api-ms-win-core-heap-l2-1-0.dll": [
+      "LocalAlloc",
+      "LocalFree",
+      "LocalReAlloc"
+    ],
+    "api-ms-win-core-file-l2-1-0.dll": [
+      "MoveFileExW"
+    ],
+    "api-ms-win-core-memory-l1-1-0.dll": [
+      "VirtualAlloc",
+      "VirtualFree"
+    ],
+    "api-ms-win-core-memory-l1-1-1.dll": [
+      "SetProcessWorkingSetSizeEx",
+      "VirtualLock",
+      "GetProcessWorkingSetSizeEx",
+      "VirtualUnlock"
+    ],
+    "api-ms-win-core-processenvironment-l1-1-0.dll": [
+      "ExpandEnvironmentStringsW",
+      "SearchPathW",
+      "SetEnvironmentVariableW",
+      "GetCommandLineW"
+    ],
+    "api-ms-win-core-sysinfo-l1-1-0.dll": [
+      "GetSystemTimeAsFileTime",
+      "GetVersionExW",
+      "GetLocalTime",
+      "GetSystemTime",
+      "GetTickCount",
+      "GetSystemWindowsDirectoryW",
+      "GetTickCount64"
+    ],
+    "api-ms-win-security-base-l1-1-0.dll": [
+      "AllocateAndInitializeSid",
+      "CopySid",
+      "ImpersonateLoggedOnUser",
+      "GetTokenInformation",
+      "DuplicateToken",
+      "GetLengthSid",
+      "GetSidIdentifierAuthority",
+      "CheckTokenMembership",
+      "RevertToSelf",
+      "AllocateLocallyUniqueId",
+      "EqualSid",
+      "CreateWellKnownSid",
+      "DuplicateTokenEx",
+      "FreeSid",
+      "GetSecurityDescriptorDacl",
+      "IsValidSid",
+      "CreateRestrictedToken",
+      "AdjustTokenPrivileges",
+      "SetTokenInformation"
+    ],
+    "RPCRT4.dll": [
+      "RpcAsyncInitializeHandle",
+      "RpcExceptionFilter",
+      "RpcAsyncCancelCall",
+      "RpcMgmtIsServerListening",
+      "Ndr64AsyncClientCall",
+      "RpcBindingCopy",
+      "RpcBindingBind",
+      "RpcServerInqCallAttributesW",
+      "RpcServerTestCancel",
+      "RpcServerUseProtseqEpW",
+      "NdrServerCall2",
+      "Ndr64AsyncServerCallAll",
+      "NdrServerCallAll",
+      "NdrAsyncServerCall",
+      "RpcRaiseException",
+      "RpcServerInqBindings",
+      "RpcEpRegisterW",
+      "RpcEpUnregister",
+      "RpcServerListen",
+      "RpcServerRegisterIfEx",
+      "RpcServerUnregisterIf",
+      "RpcServerUseProtseqW",
+      "I_RpcBindingIsClientLocal",
+      "RpcBindingVectorFree",
+      "RpcServerUnsubscribeForNotification",
+      "RpcServerSubscribeForNotification",
+      "NdrClientCall3",
+      "RpcBindingUnbind",
+      "I_RpcExceptionFilter",
+      "RpcBindingSetAuthInfoExW",
+      "UuidFromStringW",
+      "RpcBindingCreateW",
+      "RpcRevertToSelf",
+      "RpcImpersonateClient",
+      "I_RpcBindingInqLocalClientPID",
+      "UuidCreate",
+      "UuidToStringW",
+      "RpcStringBindingComposeW",
+      "RpcBindingFromStringBindingW",
+      "RpcStringFreeW",
+      "RpcBindingFree",
+      "RpcAsyncAbortCall",
+      "I_RpcMapWin32Status",
+      "RpcAsyncCompleteCall"
+    ],
+    "api-ms-win-core-com-l1-1-0.dll": [
+      "CoCreateInstance",
+      "CoTaskMemRealloc",
+      "CoGetMalloc",
+      "CoTaskMemFree",
+      "CoTaskMemAlloc",
+      "CoUninitialize",
+      "CoInitializeEx",
+      "CLSIDFromString",
+      "PropVariantClear",
+      "StringFromCLSID"
+    ],
+    "api-ms-win-core-string-l1-1-0.dll": [
+      "CompareStringOrdinal",
+      "CompareStringW",
+      "WideCharToMultiByte"
+    ],
+    "api-ms-win-core-registry-l1-1-1.dll": [
+      "RegDeleteKeyValueW",
+      "RegSetKeyValueW"
+    ],
+    "api-ms-win-core-psapi-l1-1-0.dll": [
+      "QueryFullProcessImageNameW"
+    ],
+    "api-ms-win-core-sysinfo-l1-2-0.dll": [
+      "GetProductInfo"
+    ],
+    "api-ms-win-power-base-l1-1-0.dll": [
+      "PowerDeterminePlatformRoleEx"
+    ],
+    "api-ms-win-core-file-l1-1-0.dll": [
+      "GetShortPathNameW",
+      "CompareFileTime",
+      "GetFileAttributesW",
+      "CreateFileW"
+    ],
+    "api-ms-win-core-timezone-l1-1-0.dll": [
+      "SystemTimeToTzSpecificLocalTime",
+      "FileTimeToSystemTime"
+    ],
+    "api-ms-win-core-datetime-l1-1-0.dll": [
+      "GetTimeFormatW",
+      "GetDateFormatW"
+    ],
+    "api-ms-win-power-setting-l1-1-0.dll": [
+      "PowerSettingUnregisterNotification",
+      "PowerSettingRegisterNotification"
+    ],
+    "api-ms-win-core-profile-l1-1-0.dll": [
+      "QueryPerformanceCounter"
+    ],
+    "api-ms-win-core-shutdown-l1-1-1.dll": [
+      "InitiateShutdownW"
+    ],
+    "api-ms-win-service-management-l1-1-0.dll": [
+      "StartServiceW",
+      "OpenServiceW",
+      "OpenSCManagerW",
+      "CloseServiceHandle"
+    ],
+    "api-ms-win-service-management-l2-1-0.dll": [
+      "QueryServiceConfigW",
+      "NotifyServiceStatusChangeW",
+      "QueryServiceStatusEx"
+    ],
+    "api-ms-win-core-rtlsupport-l1-1-0.dll": [
+      "RtlVirtualUnwind",
+      "RtlCompareMemory",
+      "RtlCaptureContext",
+      "RtlLookupFunctionEntry"
+    ],
+    "api-ms-win-eventing-classicprovider-l1-1-0.dll": [
+      "UnregisterTraceGuids",
+      "RegisterTraceGuidsW",
+      "GetTraceEnableLevel",
+      "GetTraceEnableFlags",
+      "GetTraceLoggerHandle"
+    ],
+    "api-ms-win-security-credentials-l1-1-0.dll": [
+      "CredUnmarshalCredentialW",
+      "CredFree"
+    ],
+    "api-ms-win-security-lsalookup-l2-1-0.dll": [
+      "LookupAccountNameW",
+      "LookupAccountSidW"
+    ],
+    "api-ms-win-core-version-l1-1-0.dll": [
+      "GetFileVersionInfoExW",
+      "VerQueryValueW",
+      "GetFileVersionInfoSizeExW"
+    ],
+    "api-ms-win-eventing-provider-l1-1-0.dll": [
+      "EventProviderEnabled",
+      "EventSetInformation",
+      "EventRegister",
+      "EventUnregister",
+      "EventWriteTransfer"
+    ],
+    "api-ms-win-service-winsvc-l1-1-0.dll": [
+      "QueryServiceStatus"
+    ],
+    "api-ms-win-core-job-l2-1-0.dll": [
+      "QueryInformationJobObject",
+      "SetInformationJobObject",
+      "AssignProcessToJobObject",
+      "TerminateJobObject",
+      "CreateJobObjectW"
+    ],
+    "api-ms-win-security-lsapolicy-l1-1-0.dll": [
+      "LsaStorePrivateData",
+      "LsaOpenPolicy",
+      "LsaFreeMemory",
+      "LsaQueryInformationPolicy",
+      "LsaClose"
+    ],
+    "api-ms-win-core-appcompat-l1-1-0.dll": [
+      "BaseInitAppcompatCacheSupport"
+    ],
+    "api-ms-win-core-apiquery-l1-1-0.dll": [
+      "ApiSetQueryApiSetPresence"
+    ],
+    "api-ms-win-security-credentials-l2-1-0.dll": [
+      "CredReadByTokenHandle"
+    ],
+    "api-ms-win-base-bootconfig-l1-1-0.dll": [
+      "NotifyBootConfigStatus"
+    ],
+    "api-ms-win-eventlog-legacy-l1-1-0.dll": [
+      "DeregisterEventSource",
+      "RegisterEventSourceW",
+      "ReportEventW",
+      "GetEventLogInformation"
+    ],
+    "api-ms-win-core-threadpool-legacy-l1-1-0.dll": [
+      "CreateTimerQueueTimer",
+      "QueueUserWorkItem",
+      "UnregisterWaitEx",
+      "DeleteTimerQueueTimer"
+    ],
+    "api-ms-win-core-kernel32-legacy-l1-1-0.dll": [
+      "GetComputerNameW",
+      "UnregisterWait",
+      "RegisterWaitForSingleObject"
+    ],
+    "api-ms-win-core-registry-l2-1-0.dll": [
+      "RegOpenKeyW",
+      "RegCreateKeyW"
+    ],
+    "api-ms-win-core-heap-obsolete-l1-1-0.dll": [
+      "LocalSize"
+    ],
+    "api-ms-win-stateseparation-helpers-l1-1-0.dll": [
+      "GetPersistedRegistryLocationW"
+    ],
+    "KERNELBASE.dll": [
+      "CreateProcessInternalW",
+      "AppContainerDeriveSidFromMoniker"
+    ],
+    "ntdll.dll": [
+      "RtlGetNtProductType",
+      "WinSqmStartSession",
+      "WinSqmEndSession",
+      "WinSqmIsOptedIn",
+      "NtCreateEvent",
+      "RtlAddAce",
+      "RtlSetDaclSecurityDescriptor",
+      "RtlGetDaclSecurityDescriptor",
+      "NtAdjustPrivilegesToken",
+      "NtDuplicateToken",
+      "RtlUnhandledExceptionFilter",
+      "NtQueryInformationProcess",
+      "NtDeviceIoControlFile",
+      "RtlSetSystemBootStatus",
+      "RtlInitializeResource",
+      "RtlAcquireResourceExclusive",
+      "RtlReleaseResource",
+      "RtlDeleteResource",
+      "NtGetCachedSigningLevel",
+      "WinSqmSetString",
+      "NtOpenEvent",
+      "NtSetEvent",
+      "RtlGetCurrentServiceSessionId",
+      "NtDeleteWnfStateName",
+      "NtCreateWnfStateName",
+      "RtlQueryResourcePolicy",
+      "__isascii",
+      "isupper",
+      "_vsnprintf",
+      "RtlpVerifyAndCommitUILanguageSettings",
+      "NtSetInformationProcess",
+      "EtwUnregisterTraceGuids",
+      "EtwRegisterTraceGuidsW",
+      "EtwGetTraceEnableFlags",
+      "EtwGetTraceEnableLevel",
+      "EtwGetTraceLoggerHandle",
+      "NtShutdownSystem",
+      "RtlCompareUnicodeString",
+      "RtlCreateEnvironment",
+      "TpReleaseTimer",
+      "TpWaitForTimer",
+      "TpAllocTimer",
+      "TpSetTimer",
+      "NtOpenThreadToken",
+      "NtOpenFile",
+      "RtlAppendUnicodeToString",
+      "NtOpenDirectoryObject",
+      "RtlFreeSid",
+      "NtSetSecurityObject",
+      "RtlSetSaclSecurityDescriptor",
+      "RtlAddMandatoryAce",
+      "RtlCreateAcl",
+      "RtlCreateSecurityDescriptor",
+      "RtlAllocateAndInitializeSid",
+      "RtlDestroyEnvironment",
+      "RtlCopySid",
+      "RtlNtStatusToDosErrorNoTeb",
+      "RtlSetEnvironmentVariable",
+      "RtlQueryEnvironmentVariable_U",
+      "RtlExpandEnvironmentStrings_U",
+      "RtlInitUnicodeStringEx",
+      "RtlGetAce",
+      "NtSetIRTimer",
+      "NtCreateIRTimer",
+      "NtSetInformationToken",
+      "NtCreateToken",
+      "RtlSubscribeWnfStateChangeNotification",
+      "RtlQueryWnfStateData",
+      "TpAllocWait",
+      "WinSqmSetDWORD",
+      "TpPostWork",
+      "TpAllocWork",
+      "RtlUnsubscribeWnfNotificationWaitForCompletion",
+      "TpReleaseWork",
+      "TpWaitForWork",
+      "TpReleaseWait",
+      "TpWaitForWait",
+      "TpSetWait",
+      "NtFilterToken",
+      "NtInitiatePowerAction",
+      "RtlAdjustPrivilege",
+      "RtlPublishWnfStateData",
+      "RtlLengthSid",
+      "EtwEventWriteStartScenario",
+      "EtwEventWriteEndScenario",
+      "RtlInitUnicodeString",
+      "NtAllocateLocallyUniqueId",
+      "RtlDeregisterWait",
+      "RtlRegisterWait",
+      "RtlTimeToSecondsSince1980",
+      "WinSqmAddToStream",
+      "TpSimpleTryPost",
+      "RtlEqualSid",
+      "EtwEventEnabled",
+      "EtwEventWrite",
+      "RtlCopyLuid",
+      "NtPowerInformation",
+      "EtwEventActivityIdControl",
+      "RtlGetActiveConsoleId",
+      "RtlInitString",
+      "NtQuerySystemInformation",
+      "NtSystemDebugControl",
+      "NtQueryInformationToken",
+      "NtOpenProcessToken",
+      "RtlLeaveCriticalSection",
+      "RtlEnterCriticalSection",
+      "RtlInitializeCriticalSection",
+      "RtlDeleteCriticalSection",
+      "RtlFreeUnicodeString",
+      "RtlNtStatusToDosError",
+      "RtlDuplicateUnicodeString",
+      "NtClose",
+      "RtlOpenCurrentUser",
+      "RtlGetDeviceFamilyInfoEnum",
+      "EtwTraceMessage",
+      "EtwEventRegister",
+      "EtwEventUnregister",
+      "EtwEventWriteTransfer",
+      "EtwEventSetInformation",
+      "RtlRemovePrivileges"
+    ],
+    "api-ms-win-core-winrt-string-l1-1-0.dll": [
+      "WindowsDeleteString",
+      "WindowsCreateStringReference",
+      "WindowsGetStringRawBuffer"
+    ],
+    "api-ms-win-core-winrt-l1-1-0.dll": [
+      "RoActivateInstance"
+    ],
+    "api-ms-win-core-delayload-l1-1-1.dll": [
+      "ResolveDelayLoadedAPI"
+    ],
+    "api-ms-win-core-delayload-l1-1-0.dll": [
+      "DelayLoadFailureHook"
+    ]
+  }
+}

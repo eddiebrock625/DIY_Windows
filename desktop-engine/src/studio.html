@@ -1,0 +1,1270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DIY Desktop Studio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080b12;
+      --surface: rgba(18, 23, 34, .92);
+      --surface-strong: #151b27;
+      --surface-soft: rgba(27, 35, 50, .72);
+      --surface-hover: #202a3a;
+      --line: rgba(151, 170, 202, .16);
+      --line-strong: rgba(151, 170, 202, .28);
+      --accent: #75aaff;
+      --accent-strong: #4b8df8;
+      --accent-soft: rgba(75, 141, 248, .15);
+      --text: #f5f7fb;
+      --muted: #9aa7bb;
+      --subtle: #718097;
+      --danger: #ff7d8b;
+      --danger-soft: rgba(255, 91, 111, .12);
+      --success: #63d89a;
+      --warning: #f4c66c;
+      --radius-xl: 18px;
+      --radius-lg: 14px;
+      --radius-md: 10px;
+      --shadow: 0 18px 50px rgba(0, 0, 0, .24);
+      font-family: "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 82% -8%, rgba(71, 127, 218, .15), transparent 34rem),
+        radial-gradient(circle at -8% 110%, rgba(63, 111, 187, .1), transparent 30rem),
+        var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.45;
+      overflow: hidden;
+    }
+
+    button, select, input, textarea { font: inherit; }
+    button, select, input, textarea {
+      color: var(--text);
+      background: #171e2b;
+      border: 1px solid var(--line-strong);
+      border-radius: 9px;
+      min-height: 36px;
+      padding: 7px 10px;
+      outline: none;
+      transition: border-color .16s ease, background .16s ease, box-shadow .16s ease, transform .16s ease;
+    }
+    input:hover, select:hover, textarea:hover { border-color: rgba(151, 170, 202, .42); }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(117, 170, 255, .14);
+    }
+    input[type="color"] { min-height: 40px; padding: 4px; cursor: pointer; }
+    input[type="checkbox"] { width: 16px; min-height: 16px; accent-color: var(--accent-strong); }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      white-space: nowrap;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover:not(:disabled) { background: var(--surface-hover); border-color: rgba(151, 170, 202, .45); }
+    button:active:not(:disabled) { transform: translateY(1px); }
+    button:disabled { opacity: .42; cursor: not-allowed; }
+    button.primary {
+      color: white;
+      background: linear-gradient(180deg, #4d93ff, #3579df);
+      border-color: rgba(143, 189, 255, .7);
+      box-shadow: 0 6px 18px rgba(34, 104, 212, .2);
+    }
+    button.primary:hover:not(:disabled) { background: linear-gradient(180deg, #62a0ff, #3e83eb); }
+    button.danger:hover:not(:disabled) { color: #ffdce1; background: var(--danger-soft); border-color: rgba(255, 125, 139, .55); }
+    button.icon-button { width: 36px; padding-inline: 0; font-size: 18px; }
+    button.quiet { background: transparent; border-color: transparent; color: var(--muted); }
+    button.quiet:hover:not(:disabled) { color: var(--text); background: var(--surface-soft); border-color: var(--line); }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+    .topbar {
+      min-height: 68px;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(11, 15, 23, .9);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(20px);
+      position: relative;
+      z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; min-width: 220px; }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2px;
+      padding: 6px;
+      border-radius: 10px;
+      background: linear-gradient(145deg, rgba(93, 154, 255, .24), rgba(93, 154, 255, .07));
+      border: 1px solid rgba(117, 170, 255, .3);
+      box-shadow: inset 0 1px rgba(255, 255, 255, .08);
+    }
+    .brand-mark span { background: #79adff; border-radius: 1px; box-shadow: 0 0 10px rgba(79, 145, 252, .28); }
+    .brand-copy { line-height: 1.15; }
+    .brand-copy h1 { margin: 0; font-size: 15px; letter-spacing: .1px; }
+    .brand-copy p { margin: 4px 0 0; color: var(--subtle); font-size: 11px; }
+    .header-spacer { flex: 1; }
+    .header-actions, .toolbar, .inline-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .header-divider { width: 1px; height: 26px; background: var(--line); margin: 0 2px; }
+    .engine-state {
+      min-height: 34px;
+      padding: 6px 11px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(22, 29, 42, .8);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .engine-state::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: #6f7b8e; box-shadow: 0 0 0 4px rgba(111, 123, 142, .1); }
+    .engine-state.on { color: #bff4d6; border-color: rgba(99, 216, 154, .3); background: rgba(37, 117, 75, .12); }
+    .engine-state.on::before { background: var(--success); box-shadow: 0 0 0 4px rgba(99, 216, 154, .12), 0 0 12px rgba(99, 216, 154, .45); }
+
+    .subbar {
+      min-height: 48px;
+      padding: 6px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(14, 18, 27, .92);
+      border-bottom: 1px solid var(--line);
+    }
+    .tabs { display: flex; align-items: center; gap: 4px; padding: 3px; border-radius: 10px; background: rgba(5, 8, 14, .5); }
+    .tabs button { min-height: 32px; padding: 5px 13px; border: 0; background: transparent; color: var(--muted); border-radius: 8px; }
+    .tabs button.active { color: var(--text); background: var(--surface-hover); box-shadow: inset 0 1px rgba(255, 255, 255, .05); }
+    .config-path { min-width: 0; margin-left: auto; display: flex; align-items: center; gap: 7px; color: var(--subtle); font-size: 12px; }
+    .config-path span { max-width: min(44vw, 620px); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .dirty-dot { display: none; align-items: center; gap: 6px; color: var(--warning); }
+    .dirty-dot.show { display: inline-flex; }
+    .dirty-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+
+    .workspace {
+      height: calc(100vh - 116px);
+      display: grid;
+      grid-template-columns: 260px minmax(470px, 1fr) minmax(390px, .9fr);
+      min-height: 0;
+    }
+    .sidebar, .editor, .preview-panel { min-width: 0; min-height: 0; overflow: auto; }
+    .sidebar { padding: 18px 14px; border-right: 1px solid var(--line); background: rgba(11, 15, 23, .62); }
+    .editor { padding: 20px; border-right: 1px solid var(--line); scrollbar-gutter: stable; }
+    .preview-panel { padding: 20px; background: rgba(6, 9, 15, .54); scrollbar-gutter: stable; }
+    .section-heading { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .section-heading > div:first-child { min-width: 0; }
+    .section-heading h2 { margin: 0; font-size: 15px; letter-spacing: .1px; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+    .section-heading .heading-actions { margin-left: auto; display: flex; gap: 7px; }
+    .section-heading .badge { margin-left: auto; }
+    .sidebar .section-heading { padding-inline: 4px; }
+
+    .region-list { display: grid; gap: 8px; }
+    .region {
+      width: 100%;
+      min-height: 76px;
+      padding: 11px 12px;
+      display: block;
+      text-align: left;
+      background: rgba(23, 30, 43, .68);
+      border-color: var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .region::before { content: ""; position: absolute; inset: 8px auto 8px 0; width: 2px; border-radius: 2px; background: transparent; }
+    .region:hover { background: rgba(30, 39, 55, .9); }
+    .region.active { background: linear-gradient(105deg, rgba(58, 111, 194, .24), rgba(27, 37, 53, .88)); border-color: rgba(117, 170, 255, .52); box-shadow: 0 8px 24px rgba(0, 0, 0, .13); }
+    .region.active::before { background: var(--accent); box-shadow: 0 0 10px rgba(117, 170, 255, .45); }
+    .region.off { opacity: .52; }
+    .region-title { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .region-title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; }
+    .region-led { width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--success); }
+    .region.off .region-led { background: #69758a; }
+    .region-meta { margin-top: 7px; display: flex; gap: 5px; flex-wrap: wrap; }
+    .mini-tag, .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 22px;
+      padding: 2px 7px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      background: rgba(11, 15, 23, .42);
+      font-size: 11px;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .badge.accent { color: #cfe2ff; background: var(--accent-soft); border-color: rgba(117, 170, 255, .28); }
+    .sidebar-note { margin: 14px 5px 0; padding: 11px; color: var(--subtle); font-size: 11px; border-top: 1px solid var(--line); }
+
+    .form-stack { display: grid; gap: 13px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 15px;
+      background: linear-gradient(145deg, rgba(23, 30, 43, .88), rgba(16, 21, 31, .9));
+      box-shadow: inset 0 1px rgba(255, 255, 255, .025);
+    }
+    .card-title { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .card-title h3 { margin: 0; font-size: 13px; }
+    .card-title p { margin: 0 0 0 auto; color: var(--subtle); font-size: 11px; }
+    .card-icon { width: 25px; height: 25px; display: grid; place-items: center; border-radius: 8px; color: #bcd7ff; background: var(--accent-soft); font-size: 13px; }
+    .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+    .form-grid.four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .field { min-width: 0; }
+    .field.span-2 { grid-column: span 2; }
+    .field label, .field-label { display: block; margin: 0 0 5px; color: var(--muted); font-size: 11px; font-weight: 600; }
+    .field input, .field select, .field textarea { width: 100%; }
+    .checks { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .check { display: inline-flex; align-items: center; gap: 7px; color: var(--muted); cursor: pointer; }
+    .params { margin-top: 11px; padding-top: 12px; border-top: 1px solid var(--line); }
+    .params-title { margin: 0 0 10px; color: var(--muted); font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; }
+    .layout-summary { margin-top: 11px; padding: 10px 11px; display: flex; align-items: center; gap: 9px; border-radius: 10px; background: rgba(76, 136, 229, .08); border: 1px solid rgba(117, 170, 255, .14); color: #c1cce0; font-size: 11px; }
+    .layout-summary::before { content: "⌗"; color: var(--accent); font-size: 16px; }
+    details { border-top: 1px solid var(--line); padding-top: 12px; }
+    summary { color: var(--muted); cursor: pointer; font-weight: 600; }
+    textarea.raw { height: 240px; margin-top: 10px; resize: vertical; font: 12px/1.55 Consolas, "Cascadia Mono", monospace; tab-size: 2; }
+    .status { min-height: 20px; margin: 8px 0 0; color: var(--muted); font-size: 12px; }
+    .status.bad { color: var(--danger); }
+    .status.good { color: var(--success); }
+
+    .desktop-shell {
+      overflow: hidden;
+      border: 1px solid var(--line-strong);
+      border-radius: var(--radius-xl);
+      background: #0c111b;
+      box-shadow: var(--shadow), inset 0 1px rgba(255, 255, 255, .04);
+    }
+    .desktop-toolbar { min-height: 42px; padding: 8px 11px; display: flex; align-items: center; gap: 8px; background: rgba(18, 24, 35, .96); border-bottom: 1px solid var(--line); }
+    .window-dots { display: flex; gap: 5px; margin-right: 2px; }
+    .window-dots i { width: 7px; height: 7px; border-radius: 50%; background: #475267; }
+    .monitor-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #c6cfde; font-size: 11px; font-weight: 600; }
+    .monitor-spec { margin-left: auto; color: var(--subtle); font-size: 10px; white-space: nowrap; }
+    .canvas {
+      --grid-x: 5%;
+      --grid-y: 8%;
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 78% 18%, rgba(89, 145, 224, .55), transparent 29%),
+        radial-gradient(circle at 14% 88%, rgba(35, 83, 146, .55), transparent 34%),
+        linear-gradient(145deg, #172b49 0%, #101a2b 50%, #0c111c 100%);
+      isolation: isolate;
+    }
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background-image:
+        linear-gradient(to right, rgba(183, 210, 255, .13) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(183, 210, 255, .13) 1px, transparent 1px);
+      background-size: var(--grid-x) var(--grid-y);
+      transition: opacity .2s ease;
+      z-index: -1;
+    }
+    .canvas.grid-mode::before { opacity: 1; }
+    .canvas::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 14%;
+      pointer-events: none;
+      background: linear-gradient(transparent, rgba(5, 9, 15, .22));
+      z-index: -1;
+    }
+    .canvas-label { position: absolute; top: 10px; left: 10px; z-index: 4; pointer-events: none; }
+    .canvas-empty { position: absolute; inset: 0; display: grid; place-items: center; color: rgba(223, 233, 248, .55); font-size: 12px; pointer-events: none; }
+    .zone {
+      position: absolute;
+      min-width: 0;
+      min-height: 0;
+      padding: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      overflow: hidden;
+      border-style: solid;
+      border-radius: 8px;
+      color: white;
+      text-align: center;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .7);
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      box-shadow: 0 7px 18px rgba(0, 0, 0, .18), inset 0 1px rgba(255, 255, 255, .08);
+      transition: box-shadow .14s ease, filter .14s ease;
+    }
+    .zone:hover { filter: brightness(1.08); }
+    .zone.selected { box-shadow: 0 0 0 2px #c9ddff, 0 0 0 5px rgba(77, 145, 255, .48), 0 10px 24px rgba(0, 0, 0, .25); }
+    .zone.dragging { cursor: grabbing; transition: none; filter: brightness(1.12); }
+    .zone-name { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 700; }
+    .zone-coords { opacity: .72; font-size: 9px; font-weight: 600; white-space: nowrap; }
+    .preview-note { margin: 12px 2px 0; color: var(--muted); font-size: 11px; }
+    .warning-list { display: grid; gap: 7px; margin-top: 12px; }
+    .warning { padding: 9px 10px; border-radius: 9px; color: #ffd2d8; background: var(--danger-soft); border: 1px solid rgba(255, 125, 139, .18); font-size: 11px; }
+    .preview-stats { margin-top: 12px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .stat { padding: 10px; border: 1px solid var(--line); border-radius: 10px; background: rgba(18, 24, 35, .7); }
+    .stat span { display: block; color: var(--subtle); font-size: 10px; }
+    .stat strong { display: block; margin-top: 3px; color: #dbe5f5; font-size: 12px; }
+
+    .folder-page { height: calc(100vh - 116px); overflow: auto; padding: 24px; }
+    .folder-wrap { max-width: 1120px; margin: 0 auto; }
+    .folder-hero { margin-bottom: 18px; padding: 20px; display: flex; align-items: center; gap: 16px; border: 1px solid var(--line); border-radius: var(--radius-xl); background: linear-gradient(115deg, rgba(57, 105, 180, .2), rgba(19, 25, 37, .82)); }
+    .folder-hero-icon { width: 50px; height: 38px; position: relative; border-radius: 5px 7px 8px 8px; background: linear-gradient(145deg, #6ea8ff, #377bd9); box-shadow: 0 10px 25px rgba(31, 91, 181, .22); }
+    .folder-hero-icon::before { content: ""; position: absolute; left: 3px; top: -7px; width: 22px; height: 10px; border-radius: 5px 5px 0 0; background: #79b0ff; }
+    .folder-hero h2 { margin: 0; font-size: 18px; }
+    .folder-hero p { margin: 5px 0 0; color: var(--muted); }
+    .folder-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .folder-grid .wide { grid-column: 1 / -1; }
+    .color-order { display: flex; gap: 8px; flex-wrap: wrap; }
+    .color-chip { min-height: 38px; padding: 8px 11px; display: inline-flex; align-items: center; border: 1px solid var(--line); border-radius: 10px; background: #171e2b; cursor: grab; color: var(--text); }
+    .color-chip.dragging { opacity: .45; }
+    .color-actions { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+    .dot { display: inline-block; width: 11px; height: 11px; flex: 0 0 auto; border-radius: 50%; margin-right: 7px; box-shadow: inset 0 1px rgba(255, 255, 255, .3); }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 1230px) {
+      body { overflow: auto; }
+      .workspace { height: auto; min-height: calc(100vh - 116px); grid-template-columns: 240px minmax(0, 1fr); grid-template-areas: "side editor" "side preview"; }
+      .sidebar { grid-area: side; }
+      .editor { grid-area: editor; border-right: 0; }
+      .preview-panel { grid-area: preview; border-top: 1px solid var(--line); }
+    }
+    @media (max-width: 880px) {
+      .topbar { align-items: flex-start; flex-wrap: wrap; }
+      .brand { min-width: 0; }
+      .header-spacer { display: none; }
+      .header-actions { width: 100%; }
+      .engine-state { margin-left: auto; }
+      .workspace { display: block; }
+      .sidebar, .editor, .preview-panel { overflow: visible; border: 0; border-bottom: 1px solid var(--line); }
+      .region-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .folder-page { height: auto; min-height: calc(100vh - 116px); }
+    }
+    @media (max-width: 620px) {
+      .topbar, .subbar { padding-inline: 12px; }
+      .brand-copy p, .config-path, .header-divider { display: none; }
+      .header-actions button { flex: 1; }
+      .sidebar, .editor, .preview-panel, .folder-page { padding: 14px 12px; }
+      .region-list, .form-grid, .form-grid.four, .folder-grid, .color-actions { grid-template-columns: 1fr; }
+      .field.span-2, .folder-grid .wide { grid-column: auto; }
+      .preview-stats { grid-template-columns: 1fr; }
+      .monitor-spec { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }
+    @media (forced-colors: active) { .brand-mark span, .region-led, .dot { forced-color-adjust: none; } .canvas::before { opacity: .35; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+      <div class="brand-copy"><h1>DIY Desktop Studio</h1><p>Windows 桌面交互设计器</p></div>
+    </div>
+    <div class="header-spacer"></div>
+    <span id="engineState" class="engine-state" aria-live="polite">正在检测</span>
+    <div class="header-actions">
+      <button id="startEngine" class="primary">▶ 启动</button>
+      <button id="stopEngine">■ 停止</button>
+      <span class="header-divider" aria-hidden="true"></span>
+      <button id="validate" class="quiet">校验配置</button>
+      <button id="save" class="primary">保存并热应用</button>
+      <button id="rollback" class="quiet">恢复上一版</button>
+      <button id="safeMode" class="quiet danger">安全模式</button>
+      <button id="close" class="icon-button quiet" title="关闭控制台" aria-label="关闭控制台">×</button>
+    </div>
+  </header>
+
+  <nav class="subbar" aria-label="Studio 页面">
+    <div class="tabs" role="tablist">
+      <button id="layoutTab" class="active" role="tab" aria-selected="true">桌面布局</button>
+      <button id="folderTab" role="tab" aria-selected="false">文件夹颜色</button>
+    </div>
+    <span id="dirty" class="dirty-dot">有未保存更改</span>
+    <div class="config-path" title="当前配置"><span aria-hidden="true">⌘</span><span id="path"></span></div>
+  </nav>
+
+  <main id="layoutPage" class="workspace">
+    <aside class="sidebar">
+      <div class="section-heading">
+        <div><h2>桌面区域</h2><p id="regionCount">0 个区域</p></div>
+        <div class="heading-actions">
+          <button id="add" class="icon-button" title="新建区域" aria-label="新建区域">＋</button>
+          <button id="remove" class="icon-button danger" title="删除当前区域" aria-label="删除当前区域">−</button>
+        </div>
+      </div>
+      <div id="regions" class="region-list"></div>
+      <p class="sidebar-note">区域负责位置与输入，具体行为由动作提供器决定。图标网格区域会按 Windows 槽位吸附。</p>
+    </aside>
+
+    <section class="editor" aria-label="区域属性">
+      <div class="section-heading">
+        <div><h2 id="editorTitle">区域设计</h2><p>调整位置、交互和外观</p></div>
+        <span id="selectedBadge" class="badge accent">已启用</span>
+      </div>
+
+      <div class="form-stack">
+        <section class="card">
+          <div class="card-title"><span class="card-icon" aria-hidden="true">Aa</span><h3>基本信息</h3></div>
+          <div class="form-grid">
+            <div class="field"><label for="id">区域 ID</label><input id="id" autocomplete="off"></div>
+            <div class="field"><label for="label">显示名称</label><input id="label" autocomplete="off"></div>
+            <div class="field span-2 checks">
+              <label class="check"><input type="checkbox" id="enabled"> 启用这个区域</label>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span class="card-icon" aria-hidden="true">↗</span><h3>交互与动作</h3></div>
+          <div class="form-grid">
+            <div class="field"><label for="input">输入模式</label><select id="input"><option value="passThrough">鼠标穿透</option><option value="dropOnly">仅拖放</option><option value="clickOnly">仅点击</option><option value="interactive">点击＋拖放</option></select></div>
+            <div class="field"><label for="provider">动作提供器</label><select id="provider"></select></div>
+          </div>
+          <div id="params" class="params"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span class="card-icon" aria-hidden="true">⌗</span><h3>显示器与布局</h3><p id="gridModeBadge">Windows 网格</p></div>
+          <div class="form-grid">
+            <div class="field"><label for="monitor">目标显示器</label><select id="monitor"></select></div>
+            <div class="field"><label for="unit">坐标方式</label><select id="unit"><option value="iconGrid">Windows 图标网格</option><option value="percent">工作区百分比</option><option value="pixels">DIP 像素</option></select></div>
+            <div class="field span-2 checks"><label class="check"><input type="checkbox" id="work"> 避开任务栏，使用 Windows 工作区</label></div>
+          </div>
+          <div class="form-grid four" style="margin-top:11px">
+            <div class="field"><label id="xLabel" for="x">列（从 0 开始）</label><input type="number" id="x"></div>
+            <div class="field"><label id="yLabel" for="y">行（从 0 开始）</label><input type="number" id="y"></div>
+            <div class="field"><label id="widthLabel" for="width">横向占格</label><input type="number" id="width"></div>
+            <div class="field"><label id="heightLabel" for="height">纵向占格</label><input type="number" id="height"></div>
+          </div>
+          <div id="layoutSummary" class="layout-summary">正在读取 Windows 网格…</div>
+        </section>
+
+        <section class="card">
+          <div class="card-title"><span class="card-icon" aria-hidden="true">◐</span><h3>区域外观</h3></div>
+          <div class="form-grid four">
+            <div class="field"><label for="background">默认背景</label><input type="color" id="background"></div>
+            <div class="field"><label for="border">默认边框</label><input type="color" id="border"></div>
+            <div class="field"><label for="activeBackground">激活背景</label><input type="color" id="activeBackground"></div>
+            <div class="field"><label for="activeBorder">激活边框</label><input type="color" id="activeBorder"></div>
+            <div class="field span-2"><label for="opacity">透明度（1–255）</label><input type="number" min="1" max="255" id="opacity"></div>
+            <div class="field span-2"><label for="borderWidth">边框宽度（1–32）</label><input type="number" min="1" max="32" id="borderWidth"></div>
+          </div>
+        </section>
+
+        <section class="card">
+          <details>
+            <summary>高级 JSON 与动画绑定</summary>
+            <p class="preview-note">可编辑完整配置。应用后仍会执行 Windows 网格归一化与后端严格校验。</p>
+            <div class="inline-actions"><button id="toRaw">从表单同步</button><button id="fromRaw">应用 JSON</button></div>
+            <textarea class="raw" id="raw" spellcheck="false" aria-label="完整配置 JSON"></textarea>
+          </details>
+        </section>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="preview-panel" aria-label="桌面布局预览">
+      <div class="section-heading">
+        <div><h2>Windows 桌面预览</h2><p>拖动时按系统图标间距吸附</p></div>
+        <span id="gridBadge" class="badge accent">读取中</span>
+      </div>
+      <div class="desktop-shell">
+        <div class="desktop-toolbar">
+          <span class="window-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="monitorName" class="monitor-name">主显示器</span>
+          <span id="monitorSpec" class="monitor-spec"></span>
+        </div>
+        <div id="canvas" class="canvas" aria-label="可拖动的桌面区域预览"></div>
+      </div>
+      <div class="preview-stats">
+        <div class="stat"><span>Windows 单元</span><strong id="cellStat">—</strong></div>
+        <div class="stat"><span>可用网格</span><strong id="gridStat">—</strong></div>
+        <div class="stat"><span>当前位置</span><strong id="positionStat">—</strong></div>
+      </div>
+      <p id="previewHint" class="preview-note">图标网格使用整数列、行和跨度；也可用方向键逐格移动所选区域。</p>
+      <div id="warnings" class="warning-list"></div>
+    </section>
+  </main>
+
+  <main id="folderPage" class="folder-page hidden">
+    <div class="folder-wrap">
+      <section class="folder-hero">
+        <div class="folder-hero-icon" aria-hidden="true"></div>
+        <div><h2>文件夹颜色</h2><p>统一管理图标预设、颜色顺序，并把颜色应用到指定文件夹。</p></div>
+      </section>
+      <div class="folder-grid">
+        <section class="card">
+          <div class="card-title"><span class="card-icon" aria-hidden="true">◈</span><h3>颜色方案</h3></div>
+          <div class="field"><label for="folderPreset">当前图标预设</label><select id="folderPreset"></select></div>
+          <div class="field" style="margin-top:12px"><span class="field-label">启用颜色</span><div id="enabledColors" class="checks"></div></div>
+          <div class="inline-actions" style="margin-top:14px"><button class="primary" id="saveFolder">保存颜色设置</button></div>
+          <p id="folderSettingsStatus" class="status" role="status"></p>
+        </section>
+        <section class="card">
+          <div class="card-title"><span class="card-icon" aria-hidden="true">↕</span><h3>颜色顺序</h3></div>
+          <p class="preview-note">拖动色块即可重排，保存时由原生组件原子写入。</p>
+          <div id="colorOrder" class="color-order"></div>
+        </section>
+        <section class="card wide">
+          <div class="card-title"><span class="card-icon" aria-hidden="true">⌂</span><h3>应用到文件夹</h3></div>
+          <div class="field"><label for="folderPath">目标文件夹完整路径</label><input id="folderPath" placeholder="例如 D:\项目\素材" autocomplete="off"></div>
+          <div id="colorActions" class="color-actions" style="margin-top:12px"></div>
+          <div class="toolbar" style="margin-top:10px"><button id="restoreFolder">恢复原始图标</button><button id="refreshFolder">刷新设置</button></div>
+          <p id="folderActionStatus" class="status" role="status"></p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const TOKEN = '__DIY_TOKEN__';
+    history.replaceState(null, '', '/');
+    const $ = id => document.getElementById(id);
+    const headers = { 'X-DIY-Token': TOKEN };
+    const colorNames = { red: '红色', orange: '橙色', yellow: '黄色', green: '绿色', blue: '蓝色', purple: '紫色', gray: '灰色' };
+    const colorHex = { red: '#e55d68', orange: '#ee914e', yellow: '#e8c44f', green: '#58bd7b', blue: '#5597e8', purple: '#9b72df', gray: '#89909b' };
+    const inputNames = { passThrough: '穿透', dropOnly: '拖放', clickOnly: '点击', interactive: '交互' };
+    const unitNames = { iconGrid: '图标网格', percent: '百分比', pixels: 'DIP' };
+    let state;
+    let config;
+    let index = 0;
+    let drag = null;
+    let folderSettings = null;
+    let dragColor = null;
+    let dirty = false;
+    let busy = false;
+
+    async function api(path, options = {}) {
+      options.headers = { ...headers, ...(options.headers || {}) };
+      const response = await fetch(path, options);
+      const text = await response.text();
+      let value;
+      try { value = JSON.parse(text); } catch { value = { error: text }; }
+      if (!response.ok) throw Error(value.error || text || response.status);
+      return value;
+    }
+
+    function esc(value) {
+      return String(value).replace(/[&<>"']/g, char => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[char]);
+    }
+
+    function clamp(value, minimum, maximum) {
+      return Math.max(minimum, Math.min(maximum, value));
+    }
+
+    function round(value, precision = 2) {
+      const factor = 10 ** precision;
+      return Math.round(value * factor) / factor;
+    }
+
+    function hexAlpha(hex, alpha) {
+      return hex + clamp(Number(alpha) || 0, 0, 255).toString(16).padStart(2, '0');
+    }
+
+    function blank() {
+      return {
+        id: 'zone-' + Date.now().toString(36),
+        enabled: true,
+        label: '新交互区域',
+        monitor: { type: 'primary' },
+        bounds: { unit: 'iconGrid', x: 0, y: 0, width: 2, height: 2, useWorkArea: true },
+        input: 'interactive',
+        action: { provider: 'engine.emit', parameters: {} },
+        appearance: { background: '#203A60', border: '#75AAFF', activeBackground: '#28518A', activeBorder: '#C6DEFF', opacity: 190, borderWidth: 2 },
+        animationBindings: {},
+        physics: { enabled: false, gravityX: 0, gravityY: 0, damping: .995, restitution: .65 }
+      };
+    }
+
+    function setDirty(value = true) {
+      dirty = value;
+      $('dirty').classList.toggle('show', dirty);
+    }
+
+    function setBusy(value) {
+      busy = value;
+      document.body.setAttribute('aria-busy', String(value));
+      for (const id of ['save', 'startEngine', 'stopEngine', 'rollback', 'safeMode']) $(id).disabled = value;
+      if (!value) updateEngineControls();
+    }
+
+    async function runBusy(task) {
+      if (busy) return;
+      setBusy(true);
+      try { await task(); } finally { setBusy(false); }
+    }
+
+    function status(message, bad = false, good = false) {
+      $('status').textContent = message;
+      $('status').className = 'status' + (bad ? ' bad' : good ? ' good' : '');
+    }
+
+    function providerCatalog() {
+      const select = $('provider');
+      const known = new Set(state.providers.map(provider => provider.id));
+      const missing = [...new Set((config?.regions || []).map(region => region.action.provider).filter(id => !known.has(id)))];
+      select.innerHTML = state.providers.map(provider => `<option value="${esc(provider.id)}">${esc(provider.displayName)} · ${esc(provider.id)}</option>`).join('') + missing.map(id => `<option value="${esc(id)}">当前不可用 · ${esc(id)}</option>`).join('');
+    }
+
+    function gridFor(region) {
+      const grids = state?.desktopGrids || [];
+      const selector = region?.monitor || { type: 'primary' };
+      if (selector.type === 'index') return grids.find(grid => grid.index === Number(selector.index)) || null;
+      if (selector.type === 'device') return grids.find(grid => grid.device === selector.name) || null;
+      return grids.find(grid => grid.primary) || grids[0] || null;
+    }
+
+    function gridShape(region) {
+      const grid = gridFor(region);
+      const work = region.bounds.useWorkArea;
+      const fallback = { index: 0, device: '主显示器', primary: true, dpi: 96, screenWidth: 1920, screenHeight: 1080, workWidth: 1920, workHeight: 1040, cellWidth: 75, cellHeight: 75, screenColumns: 25, screenRows: 14, workColumns: 25, workRows: 13 };
+      const source = grid || fallback;
+      return {
+        grid: source,
+        baseWidth: work ? source.workWidth : source.screenWidth,
+        baseHeight: work ? source.workHeight : source.screenHeight,
+        columns: work ? source.workColumns : source.screenColumns,
+        rows: work ? source.workRows : source.screenRows,
+        cellWidth: source.cellWidth,
+        cellHeight: source.cellHeight,
+        dpi: source.dpi || 96,
+        fallback: !grid
+      };
+    }
+
+    function monitorValue(monitor) {
+      if (!monitor || monitor.type === 'primary') return 'primary';
+      if (monitor.type === 'index') return `index:${monitor.index}`;
+      return `device:${encodeURIComponent(monitor.name || '')}`;
+    }
+
+    function parseMonitor(value) {
+      if (value === 'primary') return { type: 'primary' };
+      if (value.startsWith('index:')) return { type: 'index', index: Number(value.slice(6)) };
+      return { type: 'device', name: decodeURIComponent(value.slice(7)) };
+    }
+
+    function monitorLabel(region) {
+      const grid = gridFor(region);
+      if (!grid) return '显示器不可用';
+      return `${grid.primary ? '主显示器' : `显示器 ${grid.index + 1}`} · ${grid.device}`;
+    }
+
+    function renderMonitorOptions(region) {
+      const select = $('monitor');
+      const current = monitorValue(region.monitor);
+      const options = [{ value: 'primary', label: '主显示器（跟随 Windows）' }];
+      for (const grid of state.desktopGrids || []) {
+        options.push({ value: `index:${grid.index}`, label: `显示器 ${grid.index + 1}${grid.primary ? ' · 主屏' : ''} · ${grid.device} · ${grid.screenWidth}×${grid.screenHeight}` });
+      }
+      if (current.startsWith('device:')) options.push({ value: current, label: `设备名称 · ${region.monitor.name}` });
+      select.innerHTML = options.map(option => `<option value="${esc(option.value)}" ${option.value === current ? 'selected' : ''}>${esc(option.label)}</option>`).join('');
+    }
+
+    function surfaceKey(region) {
+      const grid = gridFor(region);
+      const monitor = grid ? `grid:${grid.index}` : JSON.stringify(region.monitor || { type: 'primary' });
+      return `${monitor}:${region.bounds.useWorkArea ? 'work' : 'screen'}`;
+    }
+
+    function overlap(left, right) {
+      return left.x < right.x + right.width && left.x + left.width > right.x && left.y < right.y + right.height && left.y + left.height > right.y;
+    }
+
+    function placementFree(regionIndex, x, y, width, height) {
+      const region = config.regions[regionIndex];
+      const candidate = { x, y, width, height };
+      return !config.regions.some((other, otherIndex) => {
+        if (otherIndex === regionIndex || !other.enabled || other.bounds.unit !== 'iconGrid' || surfaceKey(other) !== surfaceKey(region)) return false;
+        const bounds = { x: Math.round(other.bounds.x), y: Math.round(other.bounds.y), width: Math.max(1, Math.round(other.bounds.width)), height: Math.max(1, Math.round(other.bounds.height)) };
+        return overlap(candidate, bounds);
+      });
+    }
+
+    function nearestFreePlacement(regionIndex, preferredX, preferredY, width, height) {
+      const region = config.regions[regionIndex];
+      const shape = gridShape(region);
+      const maxX = Math.max(0, shape.columns - width);
+      const maxY = Math.max(0, shape.rows - height);
+      const targetX = clamp(Math.round(preferredX), 0, maxX);
+      const targetY = clamp(Math.round(preferredY), 0, maxY);
+      if (placementFree(regionIndex, targetX, targetY, width, height)) return { x: targetX, y: targetY };
+      let best = null;
+      for (let x = 0; x <= maxX; x++) {
+        for (let y = 0; y <= maxY; y++) {
+          if (!placementFree(regionIndex, x, y, width, height)) continue;
+          const distance = Math.abs(x - targetX) + Math.abs(y - targetY);
+          const order = x * shape.rows + y;
+          if (!best || distance < best.distance || (distance === best.distance && order < best.order)) best = { x, y, distance, order };
+        }
+      }
+      return best ? { x: best.x, y: best.y } : null;
+    }
+
+    function normalizeGridBounds(region, regionIndex) {
+      if (region.bounds.unit !== 'iconGrid') return false;
+      const bounds = region.bounds;
+      const shape = gridShape(region);
+      const before = [bounds.x, bounds.y, bounds.width, bounds.height];
+      bounds.width = clamp(Math.round(Number(bounds.width) || 1), 1, shape.columns);
+      bounds.height = clamp(Math.round(Number(bounds.height) || 1), 1, shape.rows);
+      bounds.x = clamp(Math.round(Number(bounds.x) || 0), 0, Math.max(0, shape.columns - bounds.width));
+      bounds.y = clamp(Math.round(Number(bounds.y) || 0), 0, Math.max(0, shape.rows - bounds.height));
+      return before.some((value, i) => value !== [bounds.x, bounds.y, bounds.width, bounds.height][i]);
+    }
+
+    function normalizeAllIconGrids() {
+      let changed = false;
+      config.regions.forEach((region, i) => { changed = normalizeGridBounds(region, i) || changed; });
+      return changed;
+    }
+
+    function collisionCount() {
+      let count = 0;
+      for (let i = 0; i < config.regions.length; i++) {
+        const region = config.regions[i];
+        if (!region.enabled || region.bounds.unit !== 'iconGrid') continue;
+        const bounds = region.bounds;
+        if (!placementFree(i, bounds.x, bounds.y, bounds.width, bounds.height)) count++;
+      }
+      return Math.ceil(count / 2);
+    }
+
+    function boundsRelative(region, unit = region.bounds.unit) {
+      const bounds = region.bounds;
+      const shape = gridShape(region);
+      if (unit === 'percent') return { x: bounds.x / 100, y: bounds.y / 100, width: bounds.width / 100, height: bounds.height / 100 };
+      if (unit === 'iconGrid') return { x: bounds.x * shape.cellWidth / shape.baseWidth, y: bounds.y * shape.cellHeight / shape.baseHeight, width: bounds.width * shape.cellWidth / shape.baseWidth, height: bounds.height * shape.cellHeight / shape.baseHeight };
+      const scale = shape.dpi / 96;
+      return { x: bounds.x * scale / shape.baseWidth, y: bounds.y * scale / shape.baseHeight, width: bounds.width * scale / shape.baseWidth, height: bounds.height * scale / shape.baseHeight };
+    }
+
+    function convertUnit(region, from, to, regionIndex) {
+      const relative = boundsRelative(region, from);
+      const shape = gridShape(region);
+      if (to === 'percent') {
+        region.bounds = { ...region.bounds, unit: to, x: round(relative.x * 100), y: round(relative.y * 100), width: Math.max(.1, round(relative.width * 100)), height: Math.max(.1, round(relative.height * 100)) };
+      } else if (to === 'pixels') {
+        const dipWidth = shape.baseWidth * 96 / shape.dpi;
+        const dipHeight = shape.baseHeight * 96 / shape.dpi;
+        region.bounds = { ...region.bounds, unit: to, x: Math.round(relative.x * dipWidth), y: Math.round(relative.y * dipHeight), width: Math.max(1, Math.round(relative.width * dipWidth)), height: Math.max(1, Math.round(relative.height * dipHeight)) };
+      } else {
+        const width = clamp(Math.round(relative.width * shape.baseWidth / shape.cellWidth), 1, shape.columns);
+        const height = clamp(Math.round(relative.height * shape.baseHeight / shape.cellHeight), 1, shape.rows);
+        const preferredX = Math.round(relative.x * shape.baseWidth / shape.cellWidth);
+        const preferredY = Math.round(relative.y * shape.baseHeight / shape.cellHeight);
+        region.bounds = { ...region.bounds, unit: to, x: preferredX, y: preferredY, width, height };
+        normalizeGridBounds(region, regionIndex);
+        const free = nearestFreePlacement(regionIndex, region.bounds.x, region.bounds.y, width, height);
+        if (free) Object.assign(region.bounds, free);
+      }
+    }
+
+    function renderList() {
+      const box = $('regions');
+      $('regionCount').textContent = `${config.regions.length} 个区域`;
+      box.innerHTML = config.regions.map((region, i) => {
+        const bounds = region.bounds;
+        const position = bounds.unit === 'iconGrid' ? `第 ${Math.round(bounds.x) + 1} 列 · 第 ${Math.round(bounds.y) + 1} 行 · ${Math.round(bounds.width)}×${Math.round(bounds.height)}` : `${round(bounds.x)} , ${round(bounds.y)}`;
+        return `<button class="region ${i === index ? 'active' : ''} ${region.enabled ? '' : 'off'}" data-i="${i}"><span class="region-title"><i class="region-led"></i><strong>${esc(region.label || region.id)}</strong></span><span class="region-meta"><span class="mini-tag">${esc(unitNames[bounds.unit] || bounds.unit)}</span><span class="mini-tag">${esc(inputNames[region.input] || region.input)}</span><span class="mini-tag">${esc(position)}</span></span></button>`;
+      }).join('');
+      box.querySelectorAll('.region').forEach(button => button.onclick = () => { sync(); index = Number(button.dataset.i); render(); });
+    }
+
+    function renderParams(region) {
+      const provider = state.providers.find(item => item.id === region.action.provider);
+      const title = '<p class="params-title">提供器参数</p>';
+      if (!provider || !provider.parameters.length) {
+        $('params').innerHTML = title + '<p class="preview-note">此提供器不需要额外参数。</p>';
+        return;
+      }
+      $('params').innerHTML = title + '<div class="form-grid">' + provider.parameters.map(parameter => {
+        const value = region.action.parameters[parameter.name] ?? parameter.default ?? '';
+        const control = parameter.options?.length ? `<select data-param="${esc(parameter.name)}">${parameter.options.map(option => `<option value="${esc(option)}" ${option === value ? 'selected' : ''}>${esc(option)}</option>`).join('')}</select>` : `<input data-param="${esc(parameter.name)}" value="${esc(String(value))}">`;
+        return `<div class="field"><label>${esc(parameter.displayName || parameter.name)} · ${esc(parameter.name)}</label>${control}</div>`;
+      }).join('') + '</div>';
+      $('params').querySelectorAll('[data-param]').forEach(control => control.addEventListener('change', () => { sync(); setDirty(); $('raw').value = JSON.stringify(config, null, 2); }));
+    }
+
+    function configureBoundsInputs(region) {
+      const unit = region.bounds.unit;
+      const shape = gridShape(region);
+      const definitions = unit === 'iconGrid'
+        ? [{ id: 'x', label: '列（从 0 开始）', min: 0, max: Math.max(0, shape.columns - region.bounds.width), step: 1 }, { id: 'y', label: '行（从 0 开始）', min: 0, max: Math.max(0, shape.rows - region.bounds.height), step: 1 }, { id: 'width', label: '横向占格', min: 1, max: shape.columns, step: 1 }, { id: 'height', label: '纵向占格', min: 1, max: shape.rows, step: 1 }]
+        : unit === 'percent'
+          ? [{ id: 'x', label: 'X（%）', min: 0, max: 100, step: .1 }, { id: 'y', label: 'Y（%）', min: 0, max: 100, step: .1 }, { id: 'width', label: '宽度（%）', min: .1, max: 100, step: .1 }, { id: 'height', label: '高度（%）', min: .1, max: 100, step: .1 }]
+          : [{ id: 'x', label: 'X（DIP）', min: -1000000, max: 1000000, step: 1 }, { id: 'y', label: 'Y（DIP）', min: -1000000, max: 1000000, step: 1 }, { id: 'width', label: '宽度（DIP）', min: 1, max: 1000000, step: 1 }, { id: 'height', label: '高度（DIP）', min: 1, max: 1000000, step: 1 }];
+      definitions.forEach(definition => {
+        $(definition.id + 'Label').textContent = definition.label;
+        const input = $(definition.id);
+        input.min = definition.min;
+        input.max = definition.max;
+        input.step = definition.step;
+      });
+      $('gridModeBadge').textContent = unit === 'iconGrid' ? 'Windows 固定槽位' : '自由坐标';
+      if (unit === 'iconGrid') {
+        $('layoutSummary').textContent = `${shape.columns} 列 × ${shape.rows} 行；每格 ${shape.cellWidth} × ${shape.cellHeight} px。当前位置为第 ${Math.round(region.bounds.x) + 1} 列、第 ${Math.round(region.bounds.y) + 1} 行，占 ${Math.round(region.bounds.width)} × ${Math.round(region.bounds.height)} 格。`;
+      } else {
+        $('layoutSummary').textContent = unit === 'percent' ? '百分比坐标会随目标工作区等比缩放；切回图标网格时将自动吸附到最近空闲槽位。' : `DIP 坐标按目标显示器 ${shape.dpi} DPI 缩放；切回图标网格时将自动吸附。`;
+      }
+    }
+
+    function render() {
+      if (!config.regions.length) config.regions.push(blank());
+      index = clamp(index, 0, config.regions.length - 1);
+      const region = config.regions[index];
+      if (![...$('provider').options].some(option => option.value === region.action.provider)) providerCatalog();
+      renderMonitorOptions(region);
+      ['id', 'label', 'input'].forEach(key => $(key).value = region[key]);
+      $('enabled').checked = region.enabled;
+      $('work').checked = region.bounds.useWorkArea;
+      ['unit', 'x', 'y', 'width', 'height'].forEach(key => $(key).value = region.bounds[key]);
+      $('unit').dataset.previous = region.bounds.unit;
+      $('provider').value = region.action.provider;
+      ['background', 'border', 'activeBackground', 'activeBorder', 'opacity', 'borderWidth'].forEach(key => $(key).value = region.appearance[key]);
+      $('editorTitle').textContent = region.label || region.id || '区域设计';
+      $('selectedBadge').textContent = region.enabled ? '已启用' : '已停用';
+      $('selectedBadge').classList.toggle('accent', region.enabled);
+      renderParams(region);
+      configureBoundsInputs(region);
+      renderList();
+      preview();
+      $('raw').value = JSON.stringify(config, null, 2);
+    }
+
+    function sync(forcedUnit) {
+      const region = config?.regions?.[index];
+      if (!region) return;
+      ['id', 'label', 'input'].forEach(key => region[key] = $(key).value);
+      region.enabled = $('enabled').checked;
+      region.bounds.useWorkArea = $('work').checked;
+      ['x', 'y', 'width', 'height'].forEach(key => region.bounds[key] = Number($(key).value));
+      region.bounds.unit = forcedUnit || $('unit').value;
+      region.monitor = parseMonitor($('monitor').value);
+      const oldProvider = region.action.provider;
+      region.action.provider = $('provider').value;
+      if (oldProvider !== region.action.provider) region.action.parameters = {};
+      $('params').querySelectorAll('[data-param]').forEach(control => region.action.parameters[control.dataset.param] = control.value);
+      ['background', 'border', 'activeBackground', 'activeBorder'].forEach(key => region.appearance[key] = $(key).value.toUpperCase());
+      region.appearance.opacity = Number($('opacity').value);
+      region.appearance.borderWidth = Number($('borderWidth').value);
+    }
+
+    function zoneStyle(element, region, selected) {
+      const relative = boundsRelative(region);
+      Object.assign(element.style, {
+        left: `${relative.x * 100}%`,
+        top: `${relative.y * 100}%`,
+        width: `${relative.width * 100}%`,
+        height: `${relative.height * 100}%`,
+        background: hexAlpha(selected ? region.appearance.activeBackground : region.appearance.background, region.appearance.opacity),
+        borderColor: selected ? region.appearance.activeBorder : region.appearance.border,
+        borderWidth: `${Math.max(1, Math.min(6, region.appearance.borderWidth))}px`
+      });
+    }
+
+    function preview() {
+      const current = config.regions[index];
+      const shape = gridShape(current);
+      const canvas = $('canvas');
+      canvas.innerHTML = '';
+      canvas.style.aspectRatio = `${shape.baseWidth} / ${shape.baseHeight}`;
+      canvas.style.setProperty('--grid-x', `${shape.cellWidth / shape.baseWidth * 100}%`);
+      canvas.style.setProperty('--grid-y', `${shape.cellHeight / shape.baseHeight * 100}%`);
+      canvas.classList.toggle('grid-mode', current.bounds.unit === 'iconGrid');
+      const visible = config.regions.map((region, i) => ({ region, i })).filter(item => item.region.enabled && surfaceKey(item.region) === surfaceKey(current));
+      for (const { region, i } of visible) {
+        const zone = document.createElement('div');
+        zone.className = 'zone' + (i === index ? ' selected' : '');
+        zone.dataset.i = i;
+        zone.tabIndex = 0;
+        zone.setAttribute('role', 'button');
+        zone.setAttribute('aria-label', `${region.label || region.id}，拖动调整位置`);
+        const name = document.createElement('span');
+        name.className = 'zone-name';
+        name.textContent = region.label || region.id;
+        const coords = document.createElement('span');
+        coords.className = 'zone-coords';
+        coords.textContent = region.bounds.unit === 'iconGrid' ? `${Math.round(region.bounds.x)},${Math.round(region.bounds.y)} · ${Math.round(region.bounds.width)}×${Math.round(region.bounds.height)}` : `${round(region.bounds.x)},${round(region.bounds.y)}`;
+        zone.append(name, coords);
+        zoneStyle(zone, region, i === index);
+        zone.onpointerdown = event => beginZoneDrag(event, i);
+        zone.onkeydown = event => moveZoneByKeyboard(event, i);
+        zone.onclick = () => { if (!drag && i !== index) { sync(); index = i; render(); } };
+        canvas.appendChild(zone);
+      }
+      if (!visible.length) {
+        const empty = document.createElement('div');
+        empty.className = 'canvas-empty';
+        empty.textContent = '当前显示器工作区没有已启用区域';
+        canvas.appendChild(empty);
+      }
+      const grid = shape.grid;
+      $('monitorName').textContent = monitorLabel(current);
+      $('monitorSpec').textContent = `${shape.baseWidth} × ${shape.baseHeight} · ${shape.dpi} DPI`;
+      $('gridBadge').textContent = current.bounds.unit === 'iconGrid' ? '已吸附到 Windows 网格' : unitNames[current.bounds.unit];
+      $('gridBadge').classList.toggle('accent', current.bounds.unit === 'iconGrid');
+      $('cellStat').textContent = `${shape.cellWidth} × ${shape.cellHeight} px`;
+      $('gridStat').textContent = `${shape.columns} 列 × ${shape.rows} 行`;
+      $('positionStat').textContent = current.bounds.unit === 'iconGrid' ? `第 ${Math.round(current.bounds.x) + 1} 列 · 第 ${Math.round(current.bounds.y) + 1} 行` : `${round(current.bounds.x)} , ${round(current.bounds.y)}`;
+      $('previewHint').textContent = current.bounds.unit === 'iconGrid' ? '拖动会吸附到最近的空闲槽位；方向键每次移动一格。Windows 网格以工作区左上角为原点。' : '当前坐标方式允许连续移动；切换到 Windows 图标网格后会自动换算并吸附。';
+    }
+
+    function beginZoneDrag(event, regionIndex) {
+      event.preventDefault();
+      sync();
+      index = regionIndex;
+      const region = config.regions[index];
+      normalizeGridBounds(region, index);
+      drag = { i: index, pointerId: event.pointerId, startX: event.clientX, startY: event.clientY, x: region.bounds.x, y: region.bounds.y, blocked: false };
+      render();
+      document.querySelector(`.zone[data-i="${index}"]`)?.classList.add('dragging');
+    }
+
+    function updateDraggedZone(event) {
+      if (!drag || event.pointerId !== drag.pointerId) return;
+      const region = config.regions[drag.i];
+      const bounds = region.bounds;
+      const rect = $('canvas').getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      if (bounds.unit === 'iconGrid') {
+        const shape = gridShape(region);
+        const preferredX = drag.x + (event.clientX - drag.startX) / rect.width * shape.baseWidth / shape.cellWidth;
+        const preferredY = drag.y + (event.clientY - drag.startY) / rect.height * shape.baseHeight / shape.cellHeight;
+        const placement = nearestFreePlacement(drag.i, preferredX, preferredY, bounds.width, bounds.height);
+        drag.blocked = !placement;
+        if (placement) Object.assign(bounds, placement);
+      } else if (bounds.unit === 'percent') {
+        bounds.x = round(clamp(drag.x + (event.clientX - drag.startX) * 100 / rect.width, 0, Math.max(0, 100 - bounds.width)));
+        bounds.y = round(clamp(drag.y + (event.clientY - drag.startY) * 100 / rect.height, 0, Math.max(0, 100 - bounds.height)));
+      } else {
+        const shape = gridShape(region);
+        const dipWidth = shape.baseWidth * 96 / shape.dpi;
+        const dipHeight = shape.baseHeight * 96 / shape.dpi;
+        bounds.x = Math.round(clamp(drag.x + (event.clientX - drag.startX) * dipWidth / rect.width, 0, Math.max(0, dipWidth - bounds.width)));
+        bounds.y = Math.round(clamp(drag.y + (event.clientY - drag.startY) * dipHeight / rect.height, 0, Math.max(0, dipHeight - bounds.height)));
+      }
+      $('x').value = bounds.x;
+      $('y').value = bounds.y;
+      const zone = document.querySelector(`.zone[data-i="${drag.i}"]`);
+      if (zone) {
+        zoneStyle(zone, region, true);
+        const coords = zone.querySelector('.zone-coords');
+        if (coords) coords.textContent = bounds.unit === 'iconGrid' ? `${bounds.x},${bounds.y} · ${bounds.width}×${bounds.height}` : `${bounds.x},${bounds.y}`;
+      }
+      configureBoundsInputs(region);
+      $('positionStat').textContent = bounds.unit === 'iconGrid' ? `第 ${bounds.x + 1} 列 · 第 ${bounds.y + 1} 行` : `${bounds.x} , ${bounds.y}`;
+      $('raw').value = JSON.stringify(config, null, 2);
+      setDirty();
+    }
+
+    function finishZoneDrag(event) {
+      if (!drag || (event.pointerId !== undefined && event.pointerId !== drag.pointerId)) return;
+      const blocked = drag.blocked;
+      drag = null;
+      renderList();
+      preview();
+      status(blocked ? '当前 Windows 网格已满，区域保留在最近可用位置。' : '位置已按网格更新；保存后会热应用到桌面。', blocked);
+    }
+
+    function moveZoneByKeyboard(event, regionIndex) {
+      const directions = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+      if (!directions[event.key]) return;
+      const region = config.regions[regionIndex];
+      if (region.bounds.unit !== 'iconGrid') return;
+      event.preventDefault();
+      sync();
+      index = regionIndex;
+      normalizeGridBounds(region, regionIndex);
+      const [dx, dy] = directions[event.key];
+      const shape = gridShape(region);
+      const targetX = clamp(region.bounds.x + dx, 0, Math.max(0, shape.columns - region.bounds.width));
+      const targetY = clamp(region.bounds.y + dy, 0, Math.max(0, shape.rows - region.bounds.height));
+      if (!placementFree(regionIndex, targetX, targetY, region.bounds.width, region.bounds.height)) return status('目标槽位已被其他区域占用。', true);
+      region.bounds.x = targetX;
+      region.bounds.y = targetY;
+      setDirty();
+      render();
+      document.querySelector(`.zone[data-i="${regionIndex}"]`)?.focus();
+      status('已移动一个 Windows 网格槽位。');
+    }
+
+    document.addEventListener('pointermove', updateDraggedZone);
+    document.addEventListener('pointerup', finishZoneDrag);
+    document.addEventListener('pointercancel', finishZoneDrag);
+
+    function handleUnitChange() {
+      const region = config.regions[index];
+      const from = $('unit').dataset.previous || region.bounds.unit;
+      const to = $('unit').value;
+      sync(from);
+      convertUnit(region, from, to, index);
+      setDirty();
+      render();
+      status(to === 'iconGrid' ? '已换算并吸附到最近的 Windows 图标槽位。' : `已换算为${unitNames[to]}坐标。`);
+    }
+
+    $('unit').addEventListener('change', handleUnitChange);
+    document.querySelectorAll('.editor input, .editor select').forEach(control => {
+      if (control.id === 'unit' || control.dataset.param !== undefined) return;
+      const eventName = control.type === 'color' ? 'input' : 'change';
+      control.addEventListener(eventName, () => {
+        sync();
+        const region = config.regions[index];
+        if (region.bounds.unit === 'iconGrid') normalizeGridBounds(region, index);
+        setDirty();
+        if (control.id === 'provider') render();
+        else if (control.type === 'color') { preview(); $('raw').value = JSON.stringify(config, null, 2); }
+        else render();
+      });
+    });
+
+    $('add').onclick = () => {
+      sync();
+      const region = blank();
+      config.regions.push(region);
+      index = config.regions.length - 1;
+      const placement = nearestFreePlacement(index, 0, 0, region.bounds.width, region.bounds.height);
+      if (placement) Object.assign(region.bounds, placement);
+      setDirty();
+      render();
+      status(placement ? '已在第一个空闲 Windows 槽位创建区域。' : 'Windows 网格空间不足，新区域暂时与现有区域重叠。', !placement);
+    };
+
+    $('remove').onclick = () => {
+      if (config.regions.length <= 1) return status('至少需要保留一个区域；可以将它停用。', true);
+      const name = config.regions[index].label || config.regions[index].id;
+      if (!confirm(`删除“${name}”？保存前仍可通过重新载入配置撤销。`)) return;
+      config.regions.splice(index, 1);
+      index = Math.max(0, index - 1);
+      setDirty();
+      render();
+      status('区域已从当前草稿删除。');
+    };
+
+    $('toRaw').onclick = () => { sync(); $('raw').value = JSON.stringify(config, null, 2); status('高级 JSON 已与表单同步。'); };
+    $('fromRaw').onclick = () => {
+      try {
+        config = JSON.parse($('raw').value);
+        index = 0;
+        const normalized = normalizeAllIconGrids();
+        setDirty();
+        render();
+        status(normalized ? 'JSON 已应用；旧版小数网格已吸附到整数槽位，尚未保存。' : 'JSON 已应用，尚未保存。');
+      } catch (error) { status(error.message, true); }
+    };
+
+    $('validate').onclick = () => {
+      try {
+        sync();
+        normalizeAllIconGrids();
+        JSON.parse(JSON.stringify(config));
+        const collisions = collisionCount();
+        if (collisions) return status(`发现 ${collisions} 组图标网格区域重叠，请拖到空闲槽位后再保存。`, true);
+        status('前端结构与 Windows 网格检查通过；保存时还会执行后端严格校验。', false, true);
+      } catch (error) { status(error.message, true); }
+    };
+
+    $('save').onclick = () => runBusy(async () => {
+      try {
+        sync();
+        normalizeAllIconGrids();
+        const collisions = collisionCount();
+        if (collisions) throw Error(`有 ${collisions} 组 Windows 网格区域重叠，请先移到空闲槽位。`);
+        const result = await api('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(config) });
+        setDirty(false);
+        render();
+        status(result.message, false, true);
+      } catch (error) { status(error.message, true); }
+    });
+
+    $('rollback').onclick = () => runBusy(async () => {
+      if (!confirm('恢复上一版配置？当前未保存的更改会被覆盖。')) return;
+      try {
+        const result = await api('/api/config/rollback', { method: 'POST' });
+        state = await api('/api/state');
+        config = state.config;
+        index = 0;
+        providerCatalog();
+        setDirty(false);
+        render();
+        await refreshEngine();
+        status(result.message, false, true);
+      } catch (error) { status(error.message, true); }
+    });
+
+    $('safeMode').onclick = () => runBusy(async () => {
+      if (!confirm('进入 Windows 安全模式将停止全部桌面区域与动作。继续吗？')) return;
+      try {
+        const result = await api('/api/safe-mode', { method: 'POST' });
+        await refreshEngine();
+        status(result.message, false, true);
+      } catch (error) { status(error.message, true); }
+    });
+
+    $('startEngine').onclick = () => runBusy(async () => {
+      try {
+        sync();
+        normalizeAllIconGrids();
+        const collisions = collisionCount();
+        if (collisions) throw Error(`有 ${collisions} 组 Windows 网格区域重叠，请先调整。`);
+        await api('/api/config', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(config) });
+        const result = await api('/api/engine/start', { method: 'POST' });
+        setDirty(false);
+        await refreshEngine();
+        status(result.message, false, true);
+      } catch (error) { status(error.message, true); }
+    });
+
+    $('stopEngine').onclick = () => runBusy(async () => {
+      try {
+        const result = await api('/api/engine/stop', { method: 'POST' });
+        state.engineRunning = false;
+        updateEngineControls();
+        status(result.message);
+      } catch (error) { status(error.message, true); }
+    });
+
+    $('close').onclick = async () => {
+      if (dirty && !confirm('仍有未保存更改，确定关闭控制台吗？')) return;
+      try {
+        setDirty(false);
+        await api('/api/close', { method: 'POST' });
+        document.body.innerHTML = '<main style="max-width:560px;margin:15vh auto;padding:32px;text-align:center"><div class="brand-mark" style="margin:auto"><span></span><span></span><span></span><span></span></div><h1>设计器已关闭</h1><p style="color:#9aa7bb">现在可以关闭此页面。</p></main>';
+      } catch (error) { status(error.message, true); }
+    };
+
+    function updateEngineControls() {
+      const running = Boolean(state?.engineRunning);
+      $('engineState').textContent = running ? '引擎运行中' : '引擎已停止';
+      $('engineState').className = 'engine-state' + (running ? ' on' : '');
+      if (!busy) {
+        $('startEngine').disabled = running;
+        $('stopEngine').disabled = !running;
+      }
+    }
+
+    async function refreshEngine() {
+      const fresh = await api('/api/state');
+      state.engineRunning = fresh.engineRunning;
+      state.desktopGrids = fresh.desktopGrids || state.desktopGrids;
+      state.warnings = fresh.warnings || [];
+      updateEngineControls();
+      renderWarnings();
+      if (config) { normalizeAllIconGrids(); preview(); }
+    }
+
+    function renderWarnings() {
+      $('warnings').innerHTML = (state.warnings || []).map(warning => `<div class="warning">${esc(warning)}</div>`).join('');
+    }
+
+    function showPage(folder) {
+      $('layoutPage').classList.toggle('hidden', folder);
+      $('folderPage').classList.toggle('hidden', !folder);
+      $('layoutTab').classList.toggle('active', !folder);
+      $('folderTab').classList.toggle('active', folder);
+      $('layoutTab').setAttribute('aria-selected', String(!folder));
+      $('folderTab').setAttribute('aria-selected', String(folder));
+      if (folder && !folderSettings) loadFolderSettings();
+    }
+
+    $('layoutTab').onclick = () => showPage(false);
+    $('folderTab').onclick = () => showPage(true);
+
+    async function loadFolderSettings() {
+      try {
+        folderSettings = await api('/api/folder-color/settings');
+        renderFolderSettings();
+        folderStatus('文件夹颜色组件已连接。');
+      } catch (error) { folderStatus(error.message, true); }
+    }
+
+    function renderFolderSettings() {
+      $('folderPreset').innerHTML = folderSettings.availablePresets.map(preset => `<option value="${esc(preset)}" ${preset === folderSettings.activePreset ? 'selected' : ''}>${esc(preset)}</option>`).join('');
+      $('enabledColors').innerHTML = folderSettings.colorOrder.map(color => `<label class="check"><input type="checkbox" data-color="${color}" ${folderSettings.enabledColors.includes(color) ? 'checked' : ''}><span class="dot" style="background:${colorHex[color]}"></span>${colorNames[color]}</label>`).join('');
+      $('colorOrder').innerHTML = folderSettings.colorOrder.map(color => `<div draggable="true" data-color="${color}" class="color-chip"><span class="dot" style="background:${colorHex[color]}"></span>${colorNames[color]}</div>`).join('');
+      $('colorActions').innerHTML = folderSettings.colorOrder.map(color => `<button data-apply="${color}" ${folderSettings.enabledColors.includes(color) ? '' : 'disabled'}><span class="dot" style="background:${colorHex[color]}"></span>${colorNames[color]}</button>`).join('');
+      $('colorOrder').querySelectorAll('[draggable]').forEach(element => {
+        element.ondragstart = () => { dragColor = element.dataset.color; element.classList.add('dragging'); };
+        element.ondragend = () => element.classList.remove('dragging');
+        element.ondragover = event => event.preventDefault();
+        element.ondrop = event => {
+          event.preventDefault();
+          const target = element.dataset.color;
+          if (dragColor === target) return;
+          const order = folderSettings.colorOrder;
+          const from = order.indexOf(dragColor);
+          const to = order.indexOf(target);
+          order.splice(to, 0, order.splice(from, 1)[0]);
+          renderFolderSettings();
+        };
+      });
+      $('colorActions').querySelectorAll('[data-apply]').forEach(button => button.onclick = () => applyFolder(button.dataset.apply, false));
+    }
+
+    $('saveFolder').onclick = async () => {
+      try {
+        const enabledColors = [...$('enabledColors').querySelectorAll(':checked')].map(input => input.dataset.color);
+        folderSettings = await api('/api/folder-color/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ activePreset: $('folderPreset').value, colorOrder: folderSettings.colorOrder, enabledColors }) });
+        renderFolderSettings();
+        folderStatus('文件夹颜色设置已保存。');
+      } catch (error) { folderStatus(error.message, true); }
+    };
+
+    async function applyFolder(color, restore) {
+      try {
+        await api('/api/folder-color/apply', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ path: $('folderPath').value, color, restore }) });
+        folderActionStatus(restore ? '已恢复文件夹原始图标。' : `已应用${colorNames[color]}图标。`);
+      } catch (error) { folderActionStatus(error.message, true); }
+    }
+
+    $('restoreFolder').onclick = () => applyFolder('', true);
+    $('refreshFolder').onclick = loadFolderSettings;
+    function folderStatus(message, bad = false) { $('folderSettingsStatus').textContent = message; $('folderSettingsStatus').className = 'status' + (bad ? ' bad' : ' good'); }
+    function folderActionStatus(message, bad = false) { $('folderActionStatus').textContent = message; $('folderActionStatus').className = 'status' + (bad ? ' bad' : ' good'); }
+
+    window.addEventListener('beforeunload', event => { if (dirty) { event.preventDefault(); event.returnValue = ''; } });
+
+    (async () => {
+      try {
+        state = await api('/api/state');
+        config = state.config;
+        $('path').textContent = state.configPath;
+        $('path').parentElement.title = state.configPath;
+        providerCatalog();
+        const normalized = normalizeAllIconGrids();
+        setDirty(normalized);
+        renderWarnings();
+        render();
+        updateEngineControls();
+        if (normalized) status('已将旧版小数图标坐标吸附到 Windows 整数槽位；保存后持久化。');
+      } catch (error) {
+        document.body.innerHTML = `<main style="max-width:680px;margin:15vh auto;padding:32px"><h1>无法打开设计器</h1><p style="color:#ff7d8b">${esc(error.message)}</p></main>`;
+      }
+    })();
+  </script>
+</body>
+</html>

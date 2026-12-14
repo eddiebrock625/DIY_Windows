@@ -1,0 +1,11 @@
+{
+  "id": "folder-blue-example",
+  "enabled": true,
+  "label": "拖入文件夹设为蓝色",
+  "monitor": { "type": "primary" },
+  "bounds": { "unit": "iconGrid", "x": 4, "y": 0, "width": 2, "height": 2, "useWorkArea": true },
+  "input": "dropOnly",
+  "action": { "provider": "diywindows.folder-color.apply", "parameters": { "color": "blue" } },
+  "appearance": { "background": "#13233D", "border": "#4389E8", "activeBackground": "#17335D", "activeBorder": "#78B2FF", "opacity": 190, "borderWidth": 2 },
+  "animationBindings": {}
+}

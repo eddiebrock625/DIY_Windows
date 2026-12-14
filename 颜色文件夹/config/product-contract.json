@@ -1,0 +1,35 @@
+{
+  "contractVersion": 1,
+  "productId": "DIYWindows.FolderColor",
+  "displayName": "文件夹颜色",
+  "publisher": "DIYWindows",
+  "productVersion": "1.0.0",
+  "metadataFormatVersion": 5,
+  "property": {
+    "canonicalName": "DIYWindows.FolderColor.Color",
+    "formatId": "{D67BD909-8602-4948-9B6D-D5F8FF395DEE}",
+    "propertyId": 2,
+    "valueType": "String"
+  },
+  "sortRankProperty": {
+    "canonicalName": "DIYWindows.FolderColor.SortRank",
+    "formatId": "{D67BD909-8602-4948-9B6D-D5F8FF395DEE}",
+    "propertyId": 3,
+    "valueType": "UInt32"
+  },
+  "settings": {
+    "schemaVersion": 1,
+    "defaultPreset": "classic",
+    "defaultOrder": ["red", "orange", "yellow", "green", "blue", "purple", "gray"],
+    "features": ["master", "contextMenu", "explorerMetadata", "syncMenu"]
+  },
+  "colors": [
+    { "key": "red", "label": "红色", "sortToken": "~DIY-FolderColor-07-Red" },
+    { "key": "orange", "label": "橙色", "sortToken": "~DIY-FolderColor-06-Orange" },
+    { "key": "yellow", "label": "黄色", "sortToken": "~DIY-FolderColor-05-Yellow" },
+    { "key": "green", "label": "绿色", "sortToken": "~DIY-FolderColor-04-Green" },
+    { "key": "blue", "label": "蓝色", "sortToken": "~DIY-FolderColor-03-Blue" },
+    { "key": "purple", "label": "紫色", "sortToken": "~DIY-FolderColor-02-Purple" },
+    { "key": "gray", "label": "灰色", "sortToken": "~DIY-FolderColor-01-Gray" }
+  ]
+}

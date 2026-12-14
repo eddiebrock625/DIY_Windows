@@ -1,0 +1,46 @@
+{
+  "id": "diywindows.example.basic",
+  "name": "基础事件动画示例",
+  "version": "0.1.0",
+  "apiVersion": 1,
+  "capabilities": [
+    "pointer-input",
+    "drop-events"
+  ],
+  "intents": [
+    "desktop.recycle",
+    "launcher.open"
+  ],
+  "animations": [
+    {
+      "id": "demo.preview",
+      "displayName": "拖入预览",
+      "entry": "animations/preview.json"
+    },
+    {
+      "id": "demo.consume",
+      "displayName": "操作成功",
+      "entry": "animations/success.json"
+    },
+    {
+      "id": "demo.reject",
+      "displayName": "操作失败",
+      "entry": "animations/failure.json"
+    },
+    {
+      "id": "demo.cancel",
+      "displayName": "取消预览",
+      "entry": "animations/preview.json"
+    },
+    {
+      "id": "launcher.press",
+      "displayName": "启动器按下",
+      "entry": "animations/preview.json"
+    },
+    {
+      "id": "launcher.open",
+      "displayName": "启动器打开",
+      "entry": "animations/success.json"
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 2,
+  "eventPort": 47361,
+  "showTestLabels": true,
+  "pluginDirectories": [
+    "plugins"
+  ],
+  "trustedPluginIds": [
+    "diywindows.folder-color@sha256:e039eea67375117f21b3b92d4b5844f6471350ecfe6b126a32fff2f6540cef59"
+  ],
+  "logDirectory": null,
+  "reliability": {
+    "eventQueueCapacity": 512,
+    "maxEventBytes": 65536,
+    "actionQueueCapacity": 64,
+    "maxDropItems": 512,
+    "maxDropPathBytes": 4194304,
+    "actionQueueMemoryBytes": 33554432,
+    "maxLogBytes": 10485760,
+    "retainedLogFiles": 5,
+    "maxEventClients": 8,
+    "dragOverIntervalMs": 50
+  },
+  "physics": {
+    "enabled": false,
+    "commandPort": 47362,
+    "tickHz": 60,
+    "maxSpeed": 2400.0
+  },
+  "resourceGovernance": {
+    "enabled": true,
+    "sampleIntervalMs": 5000,
+    "softPrivateMemoryMib": 192,
+    "hardPrivateMemoryMib": 384,
+    "maxProcessHandles": 4096,
+    "maxGdiObjects": 2048,
+    "maxUserObjects": 2048,
+    "hardLimitSamples": 3,
+    "softLimitDurationMs": 15000,
+    "hardLimitDurationMs": 15000,
+    "recoveryDurationMs": 30000,
+    "autoSafeMode": true,
+    "pluginJobMemoryMib": 256,
+    "pluginMaxProcesses": 8,
+    "maxConcurrentPluginProcesses": 4,
+    "pluginAggregateMemoryMib": 512,
+    "pluginCpuRatePercent": 50,
+    "recycleTimeoutMs": 120000,
+    "shellActionTimeoutMs": 15000,
+    "maxDesktopSurfaceMegapixels": 64,
+    "maxPhysicsUpdatesPerSecond": 7680
+  },
+  "regions": [
+    {
+      "id": "general-zone",
+      "enabled": true,
+      "label": "通用交互区域",
+      "monitor": {
+        "type": "primary"
+      },
+      "bounds": {
+        "unit": "iconGrid",
+        "x": 0,
+        "y": 0,
+        "width": 2,
+        "height": 2,
+        "useWorkArea": true
+      },
+      "input": "interactive",
+      "action": {
+        "provider": "engine.emit",
+        "parameters": {}
+      },
+      "appearance": {
+        "background": "#16181D",
+        "border": "#68707D",
+        "activeBackground": "#203044",
+        "activeBorder": "#6EB5FF",
+        "opacity": 190,
+        "borderWidth": 2
+      },
+      "animationBindings": {},
+      "physics": {
+        "enabled": false,
+        "gravityX": 0.0,
+        "gravityY": 0.0,
+        "damping": 0.995,
+        "restitution": 0.65
+      }
+    }
+  ]
+}

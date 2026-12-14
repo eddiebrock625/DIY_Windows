@@ -1,0 +1,4 @@
+LIBRARY "FolderColorSortCommand"
+EXPORTS
+    DllCanUnloadNow PRIVATE
+    DllGetClassObject PRIVATE
